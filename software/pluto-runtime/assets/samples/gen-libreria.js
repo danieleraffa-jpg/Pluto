@@ -1,7 +1,7 @@
 // Genera la "libreria" di suoni a tema (natura, animali, giungla, festa...)
 // in assets/samples/libreria/. Tutto sintetizzato via codice: nessuna
-// registrazione di terzi (tranne cane, gatto, mucca, pecora, rana e grillo,
-// che sono registrazioni CC0 e NON si generano qui: vedi README.md). Le melodie (Tanti auguri, Fra Martino, Brilla
+// registrazione di terzi (tranne i versi degli animali di Animali e Giungla, che
+// sono registrazioni CC0 e NON si generano qui: vedi README.md). Le melodie (Tanti auguri, Fra Martino, Brilla
 // brilla stellina) sono di pubblico dominio, riarrangiate qui a carillon.
 //
 // Uso: node gen-libreria.js — il risultato e' sempre identico (il rumore usa
@@ -88,16 +88,6 @@ const perc = (attack, decay) => (t) => (t < attack ? t / attack : Math.exp(-(t -
 // Attacco, tenuta e rilascio su una durata data
 const hold = (dur, attack, release) => (t) =>
   Math.max(0, Math.min(1, t / attack, (dur - t) / release));
-
-// Voce: sorgente armonica + un po' di fiato, attraverso delle "formanti"
-// (le risonanze della bocca). Serve per i versi degli animali.
-function voice(dur, pitch, formants, breath = 0.1) {
-  const source = tone(dur, pitch, 30);
-  mix(source, noise(dur), 0, breath);
-  const out = silence(dur);
-  for (const [freq, q, gain] of formants) mix(out, filter(source, "bp", freq, q), 0, gain);
-  return out;
-}
 
 const bell = (dur, f, decay) =>
   render(dur, (t) =>
@@ -193,39 +183,6 @@ const SOUNDS = {
   },
 
   // Giungla
-  scimmia() {
-    const out = silence(1.9);
-    for (let i = 0; i < 6; i++) {
-      const d = 0.2;
-      const up = 380 + i * 45;
-      const hoot = voice(d, (t) => up + 220 * Math.sin((Math.PI * t) / d), [[700 + i * 60, 3, 1], [1500, 5, 0.3]], 0.1);
-      mix(out, shape(hoot, hold(d, 0.03, 0.08)), i * 0.27, 0.5 + i * 0.1);
-    }
-    return out;
-  },
-  pappagallo() {
-    const out = silence(1.3);
-    for (const [at, d] of [[0, 0.35], [0.5, 0.6]]) {
-      const squawk = voice(
-        d,
-        (t) => 900 + 350 * Math.sin((Math.PI * t) / d) + 90 * Math.sin(TAU * 45 * t),
-        [[1900, 3, 1], [3100, 4, 0.7]],
-        0.5
-      );
-      mix(out, shape(squawk, hold(d, 0.03, 0.15)), at);
-    }
-    return out;
-  },
-  leone() {
-    const d = 2;
-    const roar = voice(
-      d,
-      (t) => 75 + 40 * Math.sin(Math.PI * Math.min(1, t / 1.6)) + 9 * Math.sin(TAU * 27 * t),
-      [[(t) => 350 + 250 * Math.sin((Math.PI * t) / d), 2, 1], [1100, 3, 0.5]],
-      0.9
-    );
-    return shape(roar, (t) => hold(d, 0.35, 0.8)(t) * (0.75 + 0.25 * Math.sin(TAU * 27 * t)));
-  },
   "tamburi-giungla"() {
     const out = silence(2.6);
     const step = 0.16;
@@ -464,9 +421,9 @@ function writeWav(filePath, samples) {
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 Object.entries(SOUNDS).forEach(([name, make], i) => {
-  // I 6 animali (dopo i 6 suoni della natura) sono ora registrazioni vere: si
+  // I 9 animali (dopo i 6 suoni della natura) sono ora registrazioni vere: si
   // salta il loro posto, cosi' gli altri suoni restano identici a prima.
-  seed = 1000 + (i < 6 ? i : i + 6);
+  seed = 1000 + (i < 6 ? i : i + 9);
   const samples = finish(make());
   if (samples.some((s) => !Number.isFinite(s))) throw new Error(`${name}: valori non validi`);
   writeWav(path.join(OUT_DIR, `${name}.wav`), samples);
