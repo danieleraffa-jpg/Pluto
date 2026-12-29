@@ -1,0 +1,10 @@
+partdown 3
+part "Inserto M3" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Inserto a caldo in ottone M3 x 5,7 mm, foro 4 mm"
+  sketch s on xy { outline = circle(d: 4 mm) - circle(d: 3 mm) }
+  sleeve = extrude(s, 5.7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

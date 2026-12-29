@@ -1,0 +1,63 @@
+{
+ "title": "Urto sul faretto",
+ "format": "5.161",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "faretto.body",
+ "inputs": [
+  "faretto.body.front",
+  "faretto.body.drop"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dlxip562166136261;axis=z;parts=0etju,2,2 0l83p,31,3 0o4fb,1,0 2m1wj,1,0 3rjat,2,0 3uejp,2,0 40b2f,1,1 49k5b,1,0 4f3xv,1,1 59s2d,1,0 9qti1,12,0 ac20g,1,0 ayrgn,1,0 c9ubn,1,0 cie9w,19,0 cj3aw,2,0 cp9cs,3,3 efgro,1,0 gud4t,1,0 gvx1u,1,0 h8vb9,2,0 hlysv,1,1 k1bxx,1,1 k78i2,1,0 kychm,8,0 m6422,3,1 n4b63,10,0 o65te,1,1 ojxsz,2,0 pi6xb,13,3 pupjn,1,1 qusya,3,1 quypa,4,0 qv77l,1,0 qvyco,2,0 qzfe8,1,0 ryhdy,1,0 sdxnv,1,0 stak5,3,1 tti1l,1,0 usome,1,0 v9ctb,1,0 vxy7s,1,0 wn05p,1,0 wradf,1,1 x0iop,1,0 xn2uk,1,0 yk7b0,1,0 yud2a,2,1 z8pho,1,0 zeqq3,1,0 zow70,2,2;0etju:contact=-33,33,-22,14,-14,22 -65,62,31.8,31.8,61.8,61.8 -63.9,32.9,0.2,0.2,8.2,8.2;0l83p:contact=-33,33,-25.8,-2.9,20.1,-20,2.9,25.8 -65,62,-65,-65,-65,-57,-57,-57 -63.9,32.9,-16.1,-16.1,23.6,-10.4,-10.4,29.4;40b2f:contact=-33,33,-20,20 -65,62,-21,14 -63.9,32.9,-63.9,-37;4f3xv:contact=-33,33,-33,33 -65,62,-65,-58 -63.9,32.9,-33,32.9;cp9cs:contact=-33,33,-24.9,-2,21,-20.9,2,24.9 -65,62,56.3,56.3,56.3,62,62,62 -63.9,32.9,-15.2,-15.2,24.5,-11.3,-11.3,28.5;hlysv:contact=-33,33,20,33 -65,62,-19,18.4 -63.9,32.9,-63.9,-32;k1bxx:contact=-33,33,-12,12 -65,62,35.1,42.1 -63.9,32.9,-20,-6;m6422:contact=-33,33,-10.5,10.5 -65,62,42.5,62 -63.9,32.9,-19.5,-4.5;o65te:contact=-33,33,-19.8,33 -65,62,-5,5 -63.9,32.9,-56.8,-45.2;pi6xb:contact=-33,33,-25.7,-2.8,20.1,-20.1,2.8,25.7 -65,62,55,55,55,62,62,62 -63.9,32.9,-16,-16,23.7,-10.5,-10.5,29.3;pupjn:contact=-33,33,25,31 -65,62,-5.8,5.8 -63.9,32.9,-56,-46;qusya:contact=-33,33,-25,25 -65,62,-38.3,31.7 -63.9,32.9,3,11.4;stak5:contact=-33,33,-13.3,13.3 -65,62,-22,26.5 -63.9,32.9,-21.7,-4.2;wradf:contact=-33,33,-33,33 -65,62,62,62 -63.9,32.9,-33,32.9;yud2a:contact=-33,33,-21,21 -65,62,-65,-53 -63.9,32.9,-13.5,7.5;zow70:contact=-33,33,-19.5,16.5,-16.5,19.5 -65,62,-63,-63,-51.6,-51.6 -63.9,32.9,-1.5,-1.5,1.5,1.5;40b2f:material=PETG;o65te:material=304 stainless;faretto.body.front @ faretto.body.front:mm1:65 @ faretto.body.front=65;faretto.body.drop @ faretto.body.drop:mm1:51 @ faretto.body.drop=51;4f3xv:layout=4350,0,0,-63.5,0,66,127,96.9;#=2n6u1j",
+  "touches": "0=1;0:40b2f=1;0:o65te=1;1=1;1:40b2f=1;1:o65te=0.32;2=1;2:40b2f=1;2:o65te=0.32;3=1;3:4f3xv=1",
+  "strength": "formed=",
+  "answer": "source=dlxip562166136261;axis=z;solid=118167250;strength=1177052109;up=[0,0,1];asked=3075636563;seconds=236",
+  "edges": "17xkyjs=y -11~11 -13.09~35.47 median min0:-3.2 max:35.47,z -63~-41 -63.98~-33.91 median min0:-54.2 max:-33.91|bolt_way hole [-1,0,0] from [-8,-3.2,-54.2] to [8,3.2,-47.8] 0t7z-lpm3-314-@id2z;1d0cru0=y -11~11 -13.09~35.47 median min0:-3.2 max:35.47,z -63~-41 -63.98~-33.91 median min0:-54.2 max:-33.91|bolt_way hole [-1,0,0] from [-8,-3.2,-54.2] to [8,3.2,-47.8] 0t7z-lpm3-314-@id2z"
+ },
+ "partBox": [
+  [-33,-65,-63.98],
+  [33,62,33]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Vite",
+   "faces": [
+    "bolt_way hole [-1,0,0] from [-8,-3.2,-54.2] to [8,3.2,-47.8] 0t7z-lpm3-314-@id2z"
+   ]
+  },
+  {
+   "name": "Guancia destra",
+   "faces": [
+    "lug flat [1,0,0] from [8,-13.09,-63.98] to [8,35.47,-33.91] 0t7z-lpm3-62-@6h4o"
+   ],
+   "between": {
+    "y": ["-11 mm","11 mm"],
+    "z": ["-63 mm","-41 mm"]
+   }
+  },
+  {
+   "name": "Guancia sinistra",
+   "faces": [
+    "lug flat [-1,0,0] from [-8,-13.09,-63.98] to [-8,35.47,-33.91] 0t7z-lpm3-62-@w3c9"
+   ],
+   "between": {
+    "y": ["-11 mm","11 mm"],
+    "z": ["-63 mm","-41 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Urto",
+   "faces": [
+    "tube flat [0,-1,0] from [-32.98,-65,-32.98] to [32.98,-65,32.98] 0t7z-lpm3-18-@bvg0"
+   ],
+   "force": ["70 N","70 N",0]
+  }
+ ]
+}

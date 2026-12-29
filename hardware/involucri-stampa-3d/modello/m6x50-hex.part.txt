@@ -1,0 +1,12 @@
+partdown 3
+part "Vite M6X50" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+  designation "Vite M6 x 50 testa esagonale, inox"
+  sketch h on xy { outline = turn(ngon(6, across: 10 mm), 30 deg) }
+  head = extrude(h, 4 mm, down: true)
+  sketch s on xy { outline = circle(d: 6 mm) }
+  shank = extrude(s, 50 mm)
+  frame head_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

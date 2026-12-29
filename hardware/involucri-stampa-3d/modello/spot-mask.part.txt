@@ -1,0 +1,45 @@
+partdown 3
+part "Mascherina del faretto" {
+  // why: il viola dice da che parte il sensore "ascolta".
+  material "PETG"
+  color "#7C4FD6"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  use body = part("spot-body.part")
+  param thick = 4 mm in 3..5 mm "Spessore"
+  param lens_l = 21 mm in 20..24 mm "Lunghezza della finestra lenti"
+  param lens_w = 11.4 mm in 10.8..13 mm "Altezza della finestra lenti"
+  // rough: quote del TFmini-S dal disegno Benewake: 16 mm fino alle lenti, alette spesse 5, viti a 36.
+  param sensor_h = 16 mm in 15..18 mm "Altezza del sensore fino alle lenti"
+  param ear_t = 5 mm in 3..6 mm "Spessore delle alette"
+  param ear_pitch = 36 mm in 34..38 mm "Interasse delle viti del sensore"
+  let sensor_y = body.front + thick - sensor_h
+  sketch plan on xz(body.front) { outline = circle(r: body.r) }
+  plate = extrude(plan, thick)
+  // Colonnine dietro la mascherina che reggono il sensore per le alette
+  sketch post_plan on xz(body.front + 0.5 mm) {
+    p = rect(5.4 mm, 9 mm, corner: 1 mm)
+    outline = move(p, by: [ear_pitch / 2 + 1.45 mm, 0]) + move(p, by: [-ear_pitch / 2 - 1.45 mm, 0])
+  }
+  posts = extrude(post_plan, sensor_h - thick - ear_t + 0.5 mm, down: true)
+  // Fori 1,7 mm per viti M2 che filettano la plastica
+  ear_pilots = hole(posts.end, at: [[-ear_pitch / 2, 0], [ear_pitch / 2, 0]], d: 1.7 mm, depth: 9 mm)
+  // Finestra a filo delle lenti, senza bordi davanti al fascio
+  sketch lens_plan on xz { outline = slot(from: [-(lens_l - lens_w) / 2, 0], to: [(lens_l - lens_w) / 2, 0], width: lens_w) }
+  lens_window = cut(lens_plan)
+  screws_in = hole(plate.front, at: body.bosses_at, d: 3.4 mm, countersink_d: 6.4 mm)
+  // Cerchi concentrici, come la griglia di un altoparlante
+  sketch rings_plan on plate.front {
+    a = circle(d: 32 mm) - circle(d: 29.6 mm)
+    b = circle(d: 39 mm) - circle(d: 36.6 mm)
+    outline = a + b
+  }
+  rings = cut(rings_plan, depth: 0.8 mm)
+  soft_rim = chamfer(edges(plate.front, plate.sides), 2 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame sensor = place(origin: [0, -sensor_y, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame screws = axis(screws_in, at: plate.front)
+  frame ear_l = place(origin: [-ear_pitch / 2, -sensor_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame ear_r = place(origin: [ear_pitch / 2, -sensor_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 26 mm])
+}

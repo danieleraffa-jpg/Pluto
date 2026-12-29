@@ -1,0 +1,12 @@
+partdown 3
+part "Rondella in gomma" {
+  // why: fa attrito tra asta e snodo, cosi' un urto non svita il faretto.
+  material "Rubber" (density: 1200 kg/m3)
+  color "#4b4a55"
+  bought
+  designation "Rondella in gomma 26 x 10 x 2 mm"
+  sketch s on xy { outline = circle(d: 26 mm) - circle(d: 10.4 mm) }
+  ring = extrude(s, 2 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 2 mm], z: [0, 0, 1])
+}

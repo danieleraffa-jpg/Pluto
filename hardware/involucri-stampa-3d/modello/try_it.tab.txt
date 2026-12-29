@@ -1,39 +1,633 @@
-{"title": "Try it", "show": "world", "format": "4.161", "physics": 8, "result": "simulated",
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.161",
+ "physics": 8,
+ "result": "simulated",
  "about": "Contatti, inclinazione e distanza sono simulati. I suoni sono solo un esempio.",
- "place": "dining_table", "scaleProp": false,
- "design": {"fixed": true, "flexible": ["joystick.coupler", "joystick.stick", "joystick.module", "joystick.spring"],
-  "standIns": {"sensore.shell": [{"box": ["150 mm", "150 mm", "36 mm"], "at": [0, 0, "22 mm"]}], "pulsante.shell": [{"box": ["150 mm", "150 mm", "53 mm"], "at": [0, 0, "30.5 mm"]}], "pulsante.button": [{"cylinder": ["100 mm", "11 mm"], "at": [0, 0, "5.5 mm"]}, {"cylinder": ["82 mm", "31 mm"], "at": [0, 0, "26.5 mm"]}], "sensore.board": [], "pulsante.board": [], "sensore.battery": [], "pulsante.battery": [], "sensore.door": [], "pulsante.door": []}},
- "joints": {"joystick.tilt#x": {"spring": "0.012 N·m/deg", "damping": "0.0012 N·m·s/deg", "sound": "plain"}, "joystick.tilt#y": {"spring": "0.012 N·m/deg", "damping": "0.0012 N·m·s/deg", "sound": "plain"}, "sensore.tilt": {"friction": "0.6 N·m", "sound": "plain"}},
- "camera": {"from": ["-14 deg", "24 deg"], "at": [0, "-20 mm", "50 mm"], "span": "1000 mm"},
+ "place": "dining_table",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "joystick.coupler",
+   "joystick.stick",
+   "joystick.module",
+   "joystick.spring"
+  ],
+  "standIns": {
+   "sensore.shell": [
+    {
+     "box": [
+      "150 mm",
+      "150 mm",
+      "36 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "22 mm"
+     ]
+    }
+   ],
+   "pulsante.shell": [
+    {
+     "box": [
+      "150 mm",
+      "150 mm",
+      "53 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "30.5 mm"
+     ]
+    }
+   ],
+   "pulsante.button": [
+    {
+     "cylinder": [
+      "100 mm",
+      "11 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "5.5 mm"
+     ]
+    },
+    {
+     "cylinder": [
+      "82 mm",
+      "31 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "26.5 mm"
+     ]
+    }
+   ],
+   "sensore.board": [],
+   "pulsante.board": [],
+   "sensore.battery": [],
+   "pulsante.battery": [],
+   "sensore.door": [],
+   "pulsante.door": [],
+   "faretto.body": [
+    {
+     "cylinder": [
+      "66 mm",
+      "127 mm"
+     ],
+     "at": [
+      0,
+      "-1.5 mm",
+      0
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ]
+    }
+   ],
+   "faretto.mask": [
+    {
+     "cylinder": [
+      "66 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      "-67 mm",
+      0
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ]
+    }
+   ],
+   "faretto.cap": [
+    {
+     "cylinder": [
+      "66 mm",
+      "9 mm"
+     ],
+     "at": [
+      0,
+      "66.5 mm",
+      0
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ]
+    }
+   ],
+   "faretto.board": [],
+   "faretto.battery": [],
+   "faretto.rocker": [],
+   "faretto.board_pads": [],
+   "faretto.battery_pad": [],
+   "faretto.inserts": [],
+   "faretto.nut38": [],
+   "faretto.knob_nut": []
+  }
+ },
+ "joints": {
+  "joystick.tilt#x": {
+   "spring": "0.012 N·m/deg",
+   "damping": "0.0012 N·m·s/deg",
+   "sound": "plain"
+  },
+  "joystick.tilt#y": {
+   "spring": "0.012 N·m/deg",
+   "damping": "0.0012 N·m·s/deg",
+   "sound": "plain"
+  },
+  "sensore.tilt": {
+   "friction": "0.6 N·m",
+   "sound": "plain"
+  },
+  "faretto.tilt": {
+   "friction": "1.5 N·m",
+   "sound": "plain"
+  }
+ },
+ "camera": {
+  "from": [
+   "-12 deg",
+   "20 deg"
+  ],
+  "at": [
+   "110 mm",
+   "-20 mm",
+   "110 mm"
+  ],
+  "span": "1250 mm"
+ },
  "sounds": {
-  "tasto": [{"wave": "sine", "t": 0, "for": "0.7 s", "frequency": "392 Hz", "level": [0.3, 0]}, {"wave": "sine", "t": 0, "for": "0.4 s", "frequency": "784 Hz", "level": [0.1, 0]}],
-  "tamburo": [{"wave": "sine", "t": 0, "for": "0.4 s", "frequency": ["150 Hz", "70 Hz"], "level": [0.5, 0]}, {"wave": "noise", "t": 0, "for": "0.06 s", "frequency": "900 Hz", "level": [0.2, 0]}],
-  "cupola": [{"wave": "sine", "t": 0, "for": "0.9 s", "frequency": ["294 Hz", "330 Hz"], "level": [0.25, 0]}],
-  "n1": [{"wave": "sine", "t": 0, "for": "0.6 s", "frequency": "659 Hz", "level": [0.22, 0]}],
-  "n2": [{"wave": "sine", "t": 0, "for": "0.6 s", "frequency": "587 Hz", "level": [0.22, 0]}],
-  "n3": [{"wave": "sine", "t": 0, "for": "0.6 s", "frequency": "494 Hz", "level": [0.22, 0]}],
-  "n4": [{"wave": "sine", "t": 0, "for": "0.6 s", "frequency": "440 Hz", "level": [0.22, 0]}]},
+  "tasto": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.7 s",
+    "frequency": "392 Hz",
+    "level": [
+     0.3,
+     0
+    ]
+   },
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.4 s",
+    "frequency": "784 Hz",
+    "level": [
+     0.1,
+     0
+    ]
+   }
+  ],
+  "tamburo": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.4 s",
+    "frequency": [
+     "150 Hz",
+     "70 Hz"
+    ],
+    "level": [
+     0.5,
+     0
+    ]
+   },
+   {
+    "wave": "noise",
+    "t": 0,
+    "for": "0.06 s",
+    "frequency": "900 Hz",
+    "level": [
+     0.2,
+     0
+    ]
+   }
+  ],
+  "cupola": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.9 s",
+    "frequency": [
+     "294 Hz",
+     "330 Hz"
+    ],
+    "level": [
+     0.25,
+     0
+    ]
+   }
+  ],
+  "n1": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.6 s",
+    "frequency": "659 Hz",
+    "level": [
+     0.22,
+     0
+    ]
+   }
+  ],
+  "n2": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.6 s",
+    "frequency": "587 Hz",
+    "level": [
+     0.22,
+     0
+    ]
+   }
+  ],
+  "n3": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.6 s",
+    "frequency": "494 Hz",
+    "level": [
+     0.22,
+     0
+    ]
+   }
+  ],
+  "n4": [
+   {
+    "wave": "sine",
+    "t": 0,
+    "for": "0.6 s",
+    "frequency": "440 Hz",
+    "level": [
+     0.22,
+     0
+    ]
+   }
+  ]
+ },
  "electronics": {
   "sensors": {
-   "dist": {"distance": ["sensore.sensor", 0, 0, "17 mm"], "toward": [0, 0, 1], "beam": "3 deg", "reach": "600 mm", "pointer": true},
-   "press": {"touch": "pulsante.button"}, "hit": {"touch": "pad.disc"}, "hit2": {"touch": "pad.cushion"}, "lean": {"tilt": "joystick.dome"}},
-  "loop": {"zona": "if(dist < 450 mm, 1 + floor(dist / 120 mm), 0)", "colpo": "max(hit > 2 N, hit2 > 2 N)", "inclinata": "lean > 8 deg"},
+   "dist": {
+    "distance": [
+     "sensore.sensor",
+     0,
+     0,
+     "17 mm"
+    ],
+    "toward": [
+     0,
+     0,
+     1
+    ],
+    "beam": "3 deg",
+    "reach": "600 mm",
+    "pointer": true
+   },
+   "press": {
+    "touch": "pulsante.button"
+   },
+   "hit": {
+    "touch": "pad.disc"
+   },
+   "hit2": {
+    "touch": "pad.cushion"
+   },
+   "lean": {
+    "tilt": "joystick.dome"
+   },
+   "dist2": {
+    "distance": [
+     "faretto.sensor",
+     0,
+     0,
+     "17 mm"
+    ],
+    "toward": [
+     0,
+     0,
+     1
+    ],
+    "beam": "3 deg",
+    "reach": "600 mm",
+    "pointer": true
+   }
+  },
+  "loop": {
+   "zona": "if(dist < 450 mm, 1 + floor(dist / 120 mm), 0)",
+   "colpo": "max(hit > 2 N, hit2 > 2 N)",
+   "inclinata": "lean > 8 deg",
+   "zona2": "if(dist2 < 450 mm, 1 + floor(dist2 / 120 mm), 0)"
+  },
   "outputs": [
-   {"sound": "tasto", "when": "press > 2 N"}, {"change": "pulsante.button", "when": "press > 2 N", "glow": 0.8, "color": "#4aa0ff"},
-   {"sound": "tamburo", "when": "colpo"}, {"sound": "cupola", "when": "inclinata"},
-   {"sound": "n1", "when": "is(zona, 1)"}, {"sound": "n2", "when": "is(zona, 2)"}, {"sound": "n3", "when": "is(zona, 3)"}, {"sound": "n4", "when": "is(zona, 4)"}]},
- "props": {"pallina": {"model": "tennis_ball", "at": ["-330 mm", "-330 mm", 0]}},
- "grips": {"pallina": {"kind": "claw", "at": [0, 0, "33 mm"], "from": [0, "-0.8", 0.6]}},
+   {
+    "sound": "tasto",
+    "when": "press > 2 N"
+   },
+   {
+    "change": "pulsante.button",
+    "when": "press > 2 N",
+    "glow": 0.8,
+    "color": "#4aa0ff"
+   },
+   {
+    "sound": "tamburo",
+    "when": "colpo"
+   },
+   {
+    "sound": "cupola",
+    "when": "inclinata"
+   },
+   {
+    "sound": "n1",
+    "when": "is(zona, 1)"
+   },
+   {
+    "sound": "n2",
+    "when": "is(zona, 2)"
+   },
+   {
+    "sound": "n3",
+    "when": "is(zona, 3)"
+   },
+   {
+    "sound": "n4",
+    "when": "is(zona, 4)"
+   },
+   {
+    "sound": "n1",
+    "when": "is(zona2, 1)"
+   },
+   {
+    "sound": "n2",
+    "when": "is(zona2, 2)"
+   },
+   {
+    "sound": "n3",
+    "when": "is(zona2, 3)"
+   },
+   {
+    "sound": "n4",
+    "when": "is(zona2, 4)"
+   }
+  ]
+ },
+ "props": {
+  "pallina": {
+   "model": "tennis_ball",
+   "at": [
+    "-330 mm",
+    "-330 mm",
+    0
+   ]
+  }
+ },
+ "grips": {
+  "pallina": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "33 mm"
+   ],
+   "from": [
+    0,
+    "-0.8",
+    0.6
+   ]
+  }
+ },
  "scenes": [
-  {"title": "Suonare insieme", "duration": "11 s", "expect": ["design stays upright"], "inputs": ["pad.disc.d > 80 mm", "joystick.dome.r > 50 mm"],
+  {
+   "title": "Suonare insieme",
+   "duration": "11 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "pad.disc.d > 80 mm",
+    "joystick.dome.r > 50 mm"
+   ],
    "steps": [
-    {"t": "0.5 s", "for": "0.35 s", "push": ["pulsante.button", 0, 0, "42 mm"], "force": [0, 0, "-25 N"], "button": "Premi il pulsante"},
-    {"t": "2.2 s", "for": "0.25 s", "push": ["pad.cushion", 0, 0, "5 mm"], "force": [0, "12 N", "-37 N"], "button": "Batti sul pad"},
-    {"t": "3.8 s", "for": "1.2 s", "push": ["joystick.dome", 0, 0, "60 mm"], "force": ["9 N", 0, "-2 N"], "button": "Inclina la cupola"},
-    {"t": "6 s", "for": "1.6 s", "carry": "pallina", "to": ["-330 mm", "-190 mm", "150 mm"], "lift": "60 mm", "hold": "0.4 s", "button": "Avvicinati al sensore"},
-    {"t": "8.4 s", "for": "1.4 s", "carry": "pallina", "to": ["-330 mm", "-330 mm", "2 mm"], "lift": "40 mm"}]},
-  {"title": "Puntare il sensore", "duration": "6 s", "expect": ["design stays upright"], "inputs": ["sensore.drum.d < 71 mm"],
-   "camera": {"from": ["-40 deg", "18 deg"], "at": ["-330 mm", 0, "60 mm"], "span": "420 mm"},
+    {
+     "t": "0.5 s",
+     "for": "0.35 s",
+     "push": [
+      "pulsante.button",
+      0,
+      0,
+      "42 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-25 N"
+     ],
+     "button": "Premi il pulsante"
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.25 s",
+     "push": [
+      "pad.cushion",
+      0,
+      0,
+      "5 mm"
+     ],
+     "force": [
+      0,
+      "12 N",
+      "-37 N"
+     ],
+     "button": "Batti sul pad"
+    },
+    {
+     "t": "3.8 s",
+     "for": "1.2 s",
+     "push": [
+      "joystick.dome",
+      0,
+      0,
+      "60 mm"
+     ],
+     "force": [
+      "9 N",
+      0,
+      "-2 N"
+     ],
+     "button": "Inclina la cupola"
+    },
+    {
+     "t": "6 s",
+     "for": "1.6 s",
+     "carry": "pallina",
+     "to": [
+      "-330 mm",
+      "-190 mm",
+      "150 mm"
+     ],
+     "lift": "60 mm",
+     "hold": "0.4 s",
+     "button": "Avvicinati al sensore"
+    },
+    {
+     "t": "8.4 s",
+     "for": "1.4 s",
+     "carry": "pallina",
+     "to": [
+      "-330 mm",
+      "-330 mm",
+      "2 mm"
+     ],
+     "lift": "40 mm"
+    }
+   ]
+  },
+  {
+   "title": "Puntare il sensore",
+   "duration": "6 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "sensore.drum.d < 71 mm"
+   ],
+   "camera": {
+    "from": [
+     "-40 deg",
+     "18 deg"
+    ],
+    "at": [
+     "-330 mm",
+     0,
+     "60 mm"
+    ],
+    "span": "420 mm"
+   },
    "steps": [
-    {"t": "0.5 s", "for": "1.5 s", "drive": "sensore.tilt", "to": "-55 deg", "hand": false, "most": "3 N·m", "button": "Verso l'alto"},
-    {"t": "3 s", "for": "1.5 s", "drive": "sensore.tilt", "to": "10 deg", "hand": false, "most": "3 N·m", "button": "Verso il tavolo"}]}]}
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "drive": "sensore.tilt",
+     "to": "-55 deg",
+     "hand": false,
+     "most": "3 N·m",
+     "button": "Verso l'alto"
+    },
+    {
+     "t": "3 s",
+     "for": "1.5 s",
+     "drive": "sensore.tilt",
+     "to": "10 deg",
+     "hand": false,
+     "most": "3 N·m",
+     "button": "Verso il tavolo"
+    }
+   ]
+  },
+  {
+   "title": "Faretto sull'asta",
+   "duration": "10 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "faretto.stand.height < 400 mm",
+    "faretto.body.r < 37 mm"
+   ],
+   "props": {
+    "pallina": {
+     "at": [
+      "560 mm",
+      "-420 mm",
+      0
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "-38 deg",
+     "16 deg"
+    ],
+    "at": [
+     "540 mm",
+     "-110 mm",
+     "200 mm"
+    ],
+    "span": "640 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.6 s",
+     "carry": "pallina",
+     "to": [
+      "560 mm",
+      "-400 mm",
+      "faretto.stand.height + 48 mm"
+     ],
+     "lift": "20 mm",
+     "hold": "0.3 s",
+     "button": "Avvicina la mano"
+    },
+    {
+     "t": "2.8 s",
+     "for": "1.4 s",
+     "carry": "pallina",
+     "to": [
+      "560 mm",
+      "-290 mm",
+      "faretto.stand.height + 48 mm"
+     ],
+     "lift": "5 mm",
+     "hold": "0.3 s"
+    },
+    {
+     "t": "4.8 s",
+     "for": "1.2 s",
+     "carry": "pallina",
+     "to": [
+      "560 mm",
+      "-190 mm",
+      "faretto.stand.height + 48 mm"
+     ],
+     "lift": "5 mm",
+     "hold": "0.3 s"
+    },
+    {
+     "t": "6.8 s",
+     "for": "1 s",
+     "drive": "faretto.tilt",
+     "to": "-25 deg",
+     "hand": false,
+     "most": "4 N·m",
+     "button": "Inclina il faretto"
+    },
+    {
+     "t": "8.4 s",
+     "for": "1 s",
+     "drive": "faretto.tilt",
+     "to": "0 deg",
+     "hand": false,
+     "most": "4 N·m"
+    }
+   ]
+  }
+ ]
+}

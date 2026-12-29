@@ -1,0 +1,11 @@
+partdown 3
+part "Tampone della pila" {
+  // why: tiene ferma la pila e la separa dai contatti dell'interruttore.
+  material "EVA foam" (density: 100 kg/m3)
+  color "#4b4a55"
+  bought
+  designation "Gommapiuma 24 x 14 x 7 mm"
+  sketch s on xy { outline = rect(24 mm, 7 mm) }
+  pad = extrude(s, 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

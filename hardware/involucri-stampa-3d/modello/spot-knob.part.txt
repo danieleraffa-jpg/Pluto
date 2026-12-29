@@ -1,0 +1,21 @@
+partdown 3
+part "Pomello" {
+  // why: grande e a lobi, si stringe a mano senza attrezzi.
+  material "PETG"
+  color "#E8A33D"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param d = 38 mm in 34..40 mm "Diametro"
+  param thick = 15 mm in 13..20 mm "Spessore"
+  sketch plan on xy { outline = round(circle(d: d) - repeat(circle(d: 9 mm), at: ring(center: [0, 0], d: d + 4 mm, count: 7)), 1.5 mm) }
+  knob = extrude(plan, thick)
+  soft_top = chamfer(edges(knob.top, knob.sides), 1.2 mm)
+  // Il dado M6 entra da fuori e si stringe contro il fondo
+  sketch nut_plan on knob.top { outline = ngon(6, across: 10.3 mm) }
+  nut_pocket = cut(nut_plan, depth: thick - 5 mm)
+  sketch bolt_plan on xy { outline = circle(d: 6.4 mm) }
+  bolt_way = cut(bolt_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame nut = place(origin: [0, 0, 5 mm], z: [0, 0, 1])
+  frame print_bed = place(knob.bottom, at: [13 mm, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Tappo posteriore" {
+  material "PETG"
+  color "#E8A33D"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  use body = part("spot-body.part")
+  param panel = 3 mm in 2..3.5 mm "Spessore dove si aggancia l'interruttore"
+  param rim_h = 6 mm in 5..9 mm "Bordo che protegge l'interruttore"
+  // rough: foro standard KCD1 da 19,2 x 13 mm, da misurare sul pezzo vero.
+  param rocker_w = 19.2 mm in 18..22 mm "Larghezza foro interruttore"
+  param rocker_h = 13 mm in 12..15 mm "Altezza foro interruttore"
+  let rocker_z = -12 mm
+  sketch plan on xz(-body.rear) { outline = circle(r: body.r) }
+  plate = extrude(plan, panel, down: true)
+  // Bordo rialzato: se il faretto cade o urta, l'interruttore non prende il colpo
+  sketch rim_plan on xz(-body.rear) { outline = circle(r: body.r) - circle(r: body.r - 2.6 mm) }
+  rim = extrude(rim_plan, panel + rim_h, down: true)
+  sketch rocker_plan on xz { outline = rect(rocker_w, rocker_h, center: [0, rocker_z], corner: 0.2 mm) }
+  rocker_window = cut(rocker_plan)
+  // Passaggio per lo spinotto micro USB, con due asole per la fascetta che scarica gli strappi
+  sketch usb_plan on xz {
+    port = rect(14 mm, 10 mm, center: [0, 11 mm], corner: 3 mm)
+    ties = repeat(rect(2.4 mm, 5 mm, corner: 1 mm), at: [[-11 mm, 11 mm], [11 mm, 11 mm]])
+    outline = port + ties
+  }
+  usb_port = cut(usb_plan)
+  sketch screw_plan on xz { outline = repeat(circle(d: 3.4 mm), at: body.bosses_at) }
+  screw_holes = cut(screw_plan)
+  soft_rim = chamfer(edges(rim.end, rim.side(outline)), 0.8 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rocker = place(origin: [0, body.rear + panel, rocker_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_a = place(origin: [0, body.rear + panel, body.boss_r], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_b = place(origin: [body.boss_r * cos(30 deg), body.rear + panel, -body.boss_r / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw_c = place(origin: [-body.boss_r * cos(30 deg), body.rear + panel, -body.boss_r / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [18 mm, 0])
+}

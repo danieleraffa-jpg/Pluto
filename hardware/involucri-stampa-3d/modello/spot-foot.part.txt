@@ -1,0 +1,50 @@
+partdown 3
+part "Forcella dello snodo" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use body = part("spot-body.part")
+  param width = 40 mm in 38..44 mm "Larghezza"
+  param play = 0.15 mm in 0.1..0.25 mm "Gioco per lato, chiuso stringendo il pomello"
+  // rough: dado 3/8-16 da 14,3 mm di chiave e 8,3 di altezza; filetto dell'asta da confermare sull'asta vera.
+  param nut_af = 14.6 mm in 14.3..15.2 mm "Chiave della sede del dado 3/8"
+  param nut_t = 8.6 mm in 8..9.5 mm "Altezza della sede del dado"
+  param floor_t = 5 mm in 4..6 mm "Fondo sotto il dado"
+  param pivot_h = 28.6 mm in 28..34 mm "Altezza dello snodo sulla punta dell'asta"
+  let half = 14 mm
+  let slot_z = floor_t + nut_t
+  // why: il dorso e' piano perche' la forcella si stampa sdraiata: cosi' urti e pomello non staccano gli strati.
+  let c = half * tan(22.5 deg)
+  sketch profile on yz {
+    front = rect(half, pivot_h, center: [-half / 2, pivot_h / 2]) + circle(r: half, center: [0, pivot_h])
+    back = polygon([[-1 mm, 0], [half, 0], [half, pivot_h + c], [c, pivot_h + half], [-1 mm, pivot_h + half]])
+    outline = front + back
+  }
+  block = extrude(profile, width, both: true)
+  // why: piede piu' largo davanti, attorno al dado
+  sketch heel_plan on yz { outline = rect(2 * half + 7 mm, slot_z, center: [-3.5 mm, slot_z / 2]) }
+  heel = extrude(heel_plan, width, both: true)
+  soft_heel = chamfer(edges(heel.start + heel.end, heel.sides), 1.5 mm)
+  soft_corners = chamfer(edges(block.start + block.end, block.sides), 1.5 mm)
+  // Apertura per la linguetta del tubo
+  sketch slot_plan on xz { outline = rect(body.lug_t + 2 * play, 60 mm, center: [0, slot_z + 30 mm]) }
+  slot = cut(slot_plan)
+  // why: il dado entra da sopra e la linguetta lo copre: avvitando l'asta si stringe contro il fondo, non puo' sfilarsi.
+  sketch nut_plan on xy(slot_z) { outline = turn(ngon(6, across: nut_af), 30 deg) }
+  nut_pocket = cut(nut_plan, depth: nut_t)
+  sketch stud_plan on xy { outline = circle(d: 10.4 mm) }
+  stud_way = cut(stud_plan)
+  sketch bolt_plan on yz { outline = circle(d: 6.4 mm, center: [0, pivot_h]) }
+  bolt_way = cut(bolt_plan)
+  // La testa della vite resta incassata e non gira
+  sketch head_plan on yz(4.2 mm - width / 2) { outline = move(turn(ngon(6, across: 10.3 mm), 30 deg), by: [0, pivot_h]) }
+  head_pocket = cut(head_plan, depth: 20 mm)
+  soft_front = fillet(edges(heel.sides, horizontal, convex), 1 mm)
+  frame shoulder = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pivot = place(origin: [0, 0, pivot_h], z: [1, 0, 0], x: [0, 1, 0])
+  frame nut = place(origin: [0, 0, floor_t], z: [0, 0, 1])
+  frame bolt = place(origin: [-width / 2 + 4.2 mm, 0, pivot_h], z: [-1, 0, 0], x: [0, 1, 0])
+  frame knob = place(origin: [width / 2, 0, pivot_h], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, half, slot_z / 2], z: [0, 1, 0], x: [1, 0, 0])
+}

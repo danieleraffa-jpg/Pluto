@@ -1,0 +1,11 @@
+partdown 3
+part "Dado 3/8" {
+  // rough: chiave 14,3 mm e altezza 8,3 mm; si compra in ferramenta o come ricambio per aste.
+  material "1018 steel"
+  color "#c9a24a"
+  bought
+  designation "Dado esagonale 3/8-16 UNC, chiave 9/16 (14,3 mm). Solo per punte 3/8 lunghe 12-17 mm, mai 1/4 senza adattatore metallico"
+  sketch s on xy { outline = turn(ngon(6, across: 14.3 mm), 30 deg) - circle(d: 9.5 mm) }
+  nut = extrude(s, 8.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

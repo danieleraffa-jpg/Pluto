@@ -3,7 +3,7 @@ part "Pila 9V" {
   mass 46 g
   color "#3a3f4a"
   bought
-  designation "Pila 9V 6LR61"
+  designation "Pila 9V 6LR61, con fusibile ripristinabile sul filo della clip"
   
   
   sketch p on xy { outline = rect(26.5 mm, 48.5 mm, corner: 2 mm) }

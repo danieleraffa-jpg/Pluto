@@ -1,0 +1,56 @@
+{
+ "title": "Urto sullo snodo",
+ "format": "5.161",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "faretto.foot",
+ "inputs": [
+  "faretto.body.drop + faretto.foot.pivot_h",
+  "abs(faretto.foot.floor_t - 5 mm) < 0.5 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dlxip562166136261;axis=z;parts=0etju,2,0 0l83p,31,0 0o4fb,1,0 2m1wj,1,0 3e06n,1,1 3rjat,2,0 3uejp,2,0 49k5b,1,0 4f3xv,1,0 59s2d,1,0 9qti1,12,0 ac20g,1,0 ayrgn,1,1 c9ubn,1,0 cie9w,19,0 cj3aw,2,0 cp9cs,3,0 efgro,1,0 gud4t,1,0 gvx1u,1,0 h8vb9,2,0 hlysv,1,1 k1bxx,1,0 k78i2,1,1 kychm,8,0 m6422,3,0 n4b63,10,0 o65te,1,1 ojxsz,2,0 pi6xb,13,0 pupjn,1,0 qusya,3,0 quypa,4,0 qv77l,1,0 qvyco,2,0 qzfe8,1,0 ryhdy,1,0 sdxnv,1,0 stak5,3,0 tti1l,1,1 usome,1,0 v9ctb,1,0 vxy7s,1,0 wn05p,1,0 wradf,1,0 x0iop,1,0 xn2uk,1,0 yk7b0,1,0 yud2a,2,0 z8pho,1,0 zeqq3,1,0 zow70,2,0;3e06n:contact=-20,20,-20,20 -21,14,-21,14 0,42.6,15.7,42.6;ayrgn:contact=-20,20,-7.2,7.2 -21,14,-8.3,8.3 0,42.6,5,13.3;hlysv:contact=-20,20,20,20 -21,14,-19,14 0,42.6,9.6,42.6;k78i2:contact=-20,20,-20,20 -21,14,-21,14 0,42.6,0,12;o65te:contact=-20,20,-19.8,20 -21,14,-5,5 0,42.6,22.8,34.4;tti1l:contact=-20,20,-13,13 -21,14,-13,13 0,42.6,0,0;k78i2:material=1018 steel;ayrgn:material=1018 steel;tti1l:material=Rubber;faretto.body.drop + faretto.foot.pivot_h @ faretto.body.drop:mm1:51 faretto.foot.pivot_h:mm1:28.6 @ faretto.body.drop+faretto.foot.pivot_h=79.6;abs(faretto.foot.floor_t - 5 mm) < 0.5 mm @ faretto.foot.floor_t:mm1:5 @ abs(faretto.foot.floor_t-5) < 0.5=true;3e06n:layout=12300,0,0,-1.5,64.1,40,35,42.6;o65te:layout=624,0,7.2,0,28.6,40,35,42.6;#=1e7e2hb",
+  "touches": "0=1;0:k78i2=1;0:ayrgn=1;1=1;1:k78i2=1;1:tti1l=1;2=1;2:3e06n=1;2:o65te=1",
+  "strength": "formed=",
+  "answer": "source=dlxip562166136261;axis=z;solid=4251970365;strength=4211618530;up=[0,0,1];asked=404927164;seconds=219",
+  "edges": "z0jyap=x -10.6~10.6 -18.09~18.09 middle min0:-6.2 max0:6.2,y -10.6~10.6 -20~13 middle min0:-6.2 max0:6.2|soft_front curved [0,0,-0.65] from [-6.2,-6.2,0] to [6.2,6.2,1] 0t7z-lpm3-36-@nwbg;1jnn5mf=x 0~0 -15.8~20 middle min0:8.15 min1:-8.15,y 0~0 -3.2~3.2 middle min:-3.2 max:3.2,z 79.6~79.6 25.4~31.8 near max:31.8 max:31.8|slot flat [-1,0,0] from [8.15,-14,12.6] to [8.15,14,42.6] 0t7z-lpm3-84-@agja|slot flat [1,0,0] from [-8.15,-14,12.6] to [-8.15,14,42.6] 0t7z-lpm3-84-@ksbh"
+ },
+ "partBox": [
+  [-20,-21,0],
+  [20,14,42.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Dado",
+   "faces": [
+    "nut_pocket flat [0,0,1] from [-7.3,-8.43,5] to [7.3,8.43,5] 0t7z-lpm3-41-@is1z"
+   ]
+  },
+  {
+   "name": "Punta dell'asta",
+   "faces": [
+    "heel flat [0,0,-1] from [-18.09,-20,0] to [18.09,13,0] 0t7z-lpm3-90-@ho58"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-10.6 mm","10.6 mm"],
+    "y": ["-10.6 mm","10.6 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Urto sul tubo",
+   "faces": [
+    "bolt_way hole [-1,0,0] from [8.15,-3.2,25.4] to [20,3.2,31.8] 0t7z-s0yb-314-q3dl-@id2z",
+    "bolt_way hole [-1,0,0] from [-15.8,-3.2,25.4] to [-8.15,3.2,31.8] 0t7z-m3x4-314-q3dl-@id2z"
+   ],
+   "through": [0,0,"79.6 mm"],
+   "force": ["70 N","70 N",0]
+  }
+ ]
+}

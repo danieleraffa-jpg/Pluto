@@ -3,7 +3,7 @@ part "Interruttore a bilanciere" {
   mass 7 g
   color "#26262b"
   bought
-  designation "Interruttore KCD1 21 x 15 mm (gia' vostro)"
+  designation "Interruttore KCD1 21 x 15 mm (gia' vostro), contatti coperti con guaina termorestringente"
   
   
   sketch p on xy { outline = rect(21 mm, 15 mm, corner: 1 mm) }

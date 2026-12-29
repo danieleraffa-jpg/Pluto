@@ -1,0 +1,89 @@
+partdown 3
+part "Tubo del faretto" {
+  // why: scelto dall'utente: forma a faretto da palco, per un'asta da microfono. Il fronte guarda verso -Y.
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param r = 33 mm in 32..36 mm "Raggio esterno del tubo"
+  param wall = 3 mm in 2.4..4 mm "Spessore del tubo"
+  param front = 65 mm in 60..75 mm "Dal perno al bordo davanti"
+  param rear = 62 mm in 58..72 mm "Dal perno al bordo dietro"
+  param drop = 51 mm in 49..56 mm "Distanza dello snodo dall'asse del tubo"
+  param lug_t = 16 mm in 15.5..18 mm "Spessore della linguetta dello snodo"
+  // rough: millefori 50 x 70 mm, stimata dalla foto.
+  param board_w = 50 mm in 40..52 mm "Larghezza della millefori"
+  param board_l = 70 mm in 60..76 mm "Lunghezza della millefori"
+  let ri = r - wall
+  let lug_r = 13 mm
+  let boss_r = 26.5 mm
+  let bosses_at = [[0, boss_r], [boss_r * cos(30 deg), -boss_r / 2], [-boss_r * cos(30 deg), -boss_r / 2]]
+  let board_front = 38.3 mm
+  let k = sin(45 deg)
+  let blk = formula(x0, x1, z0, z1, is: rect(x1 - x0, z1 - z0, center: [(x0 + x1) / 2, (z0 + z1) / 2]))
+
+  // Tubo, guide della scheda e culla della pila in un'unica sezione: si stampa in piedi, senza supporti dentro
+  sketch section_plan on xz(-rear) {
+    disc = circle(r: r)
+    bore = circle(r: ri)
+    room = circle(r: ri + 1 mm)
+    posts = repeat(circle(d: 8.5 mm), at: bosses_at)
+    guide_r = blk(board_w / 2 - 1.5 mm, 31 mm, 0.8 mm, 6.8 mm) - blk(10 mm, board_w / 2 + 0.4 mm, 2.8 mm, 4.8 mm)
+    guide_l = blk(-31 mm, 1.5 mm - board_w / 2, 0.8 mm, 6.8 mm) - blk(-board_w / 2 - 0.4 mm, -10 mm, 2.8 mm, 4.8 mm)
+    cradle_r = blk(13.6 mm, 16 mm, -30 mm, -1.7 mm) + blk(10.6 mm, 16 mm, -3.7 mm, -1.7 mm) + blk(7 mm, 9 mm, -31 mm, -21.8 mm)
+    cradle_l = blk(-16 mm, -13.6 mm, -30 mm, -1.7 mm) + blk(-16 mm, -10.6 mm, -3.7 mm, -1.7 mm) + blk(-9 mm, -7 mm, -31 mm, -21.8 mm)
+    outline = (disc - bore) + ((posts + guide_r + guide_l + cradle_r + cradle_l) & room)
+  }
+  tube = extrude(section_plan, rear + front)
+  // Libera il posto del sensore davanti alla pila
+  sketch nose_plan on xz(front) { outline = blk(-17 mm, 17 mm, -32 mm, -1 mm) & circle(r: ri) }
+  nose_room = cut(nose_plan, depth: front - 25.5 mm)
+  // Fermo della pila
+  sketch stop_plan on xz(22.5 mm) { outline = blk(-15 mm, 15 mm, -32 mm, -1.7 mm) & circle(r: ri + 1 mm) }
+  battery_stop = extrude(stop_plan, 3 mm)
+  // Fermo della scheda in fondo alle guide
+  sketch board_stop_plan on xz(board_front) { outline = blk(board_w / 2 - 1.5 mm, 27 mm, 2.5 mm, 5 mm) + blk(-27 mm, 1.5 mm - board_w / 2, 2.5 mm, 5 mm) }
+  board_stop = extrude(board_stop_plan, 5 mm)
+
+  // Linguetta dello snodo
+  // why: scende a 45 gradi verso il retro, che sta sul piatto: cosi' si stampa senza supporti.
+  sketch lug_plan on yz {
+    eye = circle(r: lug_r, center: [0, -drop])
+    web = polygon([[-lug_r, -r + 2 mm], [-lug_r, -drop], [lug_r * k, -drop - lug_r * k], [lug_r * k + drop + lug_r * k - r + 2 mm, -r + 2 mm]])
+    outline = eye + web
+  }
+  lug = extrude(lug_plan, lug_t, both: true)
+  lug_root = fillet(edges(lug.sides + lug.start + lug.end, tube.side(disc.rim), concave), 2.5 mm)
+  sketch bolt_plan on yz { outline = circle(d: 6.4 mm, center: [0, -drop]) }
+  bolt_way = cut(bolt_plan)
+
+  // why: qui passa un cordino di sicurezza legato all'asta: se lo snodo cede, il faretto resta appeso.
+  sketch cord_plan on yz { outline = circle(d: 5 mm, center: [17 mm, -40 mm]) }
+  cord_hole = cut(cord_plan)
+  cord_soft = chamfer(edges(cord_hole.walls, lug.start + lug.end), 0.8 mm)
+
+  // Viti: davanti filettano la plastica, dietro entrano in inserti di ottone perche' il tappo si apre spesso
+  sketch front_pilots on xz(front) { outline = repeat(circle(d: 2.7 mm), at: bosses_at) }
+  front_holes = cut(front_pilots, depth: 11 mm)
+  rear_holes = hole(tube.back, at: bosses_at, d: 4 mm, depth: 10 mm)
+  // Quattro solchi da proiettore teatrale, dietro lo snodo
+  sketch fins_plan on xy { outline = repeat(rect(4 mm, 2 mm), at: row(from: [r + 0.8 mm, 44 mm], to: [r + 0.8 mm, 56 mm], count: 4)) }
+  fins = cut(fins_plan, axis: y)
+  // why: una nota incisa sui due fianchi, cosi' sembra uno strumento e non una telecamera
+  sketch note_plan on yz {
+    heads = repeat(circle(d: 8 mm), at: [[-37 mm, -7 mm], [-21 mm, -5 mm]])
+    stem_a = rect(2 mm, 19 mm, center: [-34 mm, 2.5 mm])
+    stem_b = rect(2 mm, 19 mm, center: [-18 mm, 4.5 mm])
+    beam = polygon([[-35 mm, 8 mm], [-17 mm, 10 mm], [-17 mm, 14 mm], [-35 mm, 12 mm]])
+    outline = heads + stem_a + stem_b + beam
+  }
+  note_right = cut(note_plan, depth: 0.8 mm, wrap: tube.side(section_plan.disc.rim))
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pivot = place(origin: [0, 0, -drop], z: [1, 0, 0], x: [0, 1, 0])
+  frame board = place(origin: [0, board_l / 2 - board_front, 3 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame battery = place(origin: [0, 2.25 mm, -21.7 mm], z: [0, 0, 1])
+  frame insert_a = place(origin: [0, rear, boss_r], z: [0, 1, 0], x: [1, 0, 0])
+  frame insert_b = place(origin: [boss_r * cos(30 deg), rear, -boss_r / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame insert_c = place(origin: [-boss_r * cos(30 deg), rear, -boss_r / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(tube.back, at: [0, 31.5 mm])
+}

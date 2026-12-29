@@ -1,12 +1,14 @@
 partdown 3
 assembly "Involucri sensori Pluto" {
-  // Quattro oggetti indipendenti, affiancati come su un tavolo
+  // Quattro oggetti indipendenti e il faretto su asta, affiancati come su un tavolo
   use sensore = assembly("sensor.asm")
   use pulsante = assembly("button.asm")
   use pad = assembly("pad.asm")
   use joystick = assembly("joystick.asm")
+  use faretto = assembly("spot.asm")
   joint p1 = fixed(world, sensore.base.origin, same_way: true, offset_a: place(origin: [-330 mm, 0, 2 mm], z: [0, 0, 1]))
   joint p2 = fixed(world, pulsante.base.origin, same_way: true, offset_a: place(origin: [-110 mm, 0, 2 mm], z: [0, 0, 1]))
   joint p3 = fixed(world, pad.base.origin, same_way: true, offset_a: place(origin: [110 mm, 0, 2 mm], z: [0, 0, 1]))
   joint p4 = fixed(world, joystick.base.origin, same_way: true, offset_a: place(origin: [330 mm, 0, 2 mm], z: [0, 0, 1]))
+  joint p5 = fixed(world, faretto.stand.origin, same_way: true, offset_a: place(origin: [560 mm, 0, 0], z: [0, 0, 1]))
 }

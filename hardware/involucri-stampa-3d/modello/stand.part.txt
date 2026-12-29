@@ -1,0 +1,26 @@
+partdown 3
+part "Asta da microfono" {
+  // rough: asta da tavolo a base tonda, solo d'esempio: quella vera non e' stata ancora vista. Punta filettata 3/8 lunga 14 mm.
+  material "1018 steel"
+  color "#8a8d94"
+  bought
+  designation "Asta da microfono a base tonda pesante, filetto 3/8 (la vostra)"
+  param height = 230 mm in 150..300 mm "Altezza dell'asta"
+  param base_d = 180 mm in 180..320 mm "Diametro della base"
+  param base_t = 12 mm in 8..20 mm "Spessore della base"
+  param stud = 14 mm in 12..17 mm "Lunghezza del filetto"
+  sketch base_plan on xy { outline = circle(d: base_d) }
+  base = extrude(base_plan, base_t)
+  soft_base = fillet(edges(base.top, base.sides), 5 mm)
+  sketch neck_plan on xz { outline = polygon([[0, base_t - 1 mm], [18 mm, base_t - 1 mm], [18 mm, base_t + 3 mm], [9 mm, base_t + 16 mm], [0, base_t + 16 mm]]) }
+  neck = revolve(neck_plan, axis: y)
+  sketch pole_plan on xy(base_t) { outline = circle(d: 16 mm) }
+  pole = extrude(pole_plan, height - base_t)
+  sketch collar_plan on xy(height - 14 mm) { outline = circle(d: 24 mm) }
+  collar = extrude(collar_plan, 14 mm)
+  soft_collar = chamfer(edges(collar.bottom, collar.sides), 2 mm)
+  sketch stud_plan on xy(height - 1 mm) { outline = circle(d: 9.4 mm) }
+  thread_stud = extrude(stud_plan, stud + 1 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tip = place(origin: [0, 0, height], z: [0, 0, 1])
+}
