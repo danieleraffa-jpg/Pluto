@@ -1,0 +1,13 @@
+partdown 3
+part "Molla" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+  designation "Molla a compressione diametro 8 x 10 mm, circa 5 N/mm"
+  
+  
+  // rough: rigidezza da provare: piu' dura se il clic non scatta.
+  coil = tube(along: helix(d: 7 mm, pitch: 1.75 mm, turns: 5), d: 0.9 mm)
+  frame center = place(origin: [0, 0, -22.55 mm], z: [0, 0, 1])
+  
+}

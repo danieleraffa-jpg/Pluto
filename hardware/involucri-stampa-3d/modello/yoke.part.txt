@@ -1,0 +1,50 @@
+partdown 3
+part "Forcella" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use drum = part("drum.part")
+  param foot_t = 6 mm in 5..8 mm "Spessore del piede"
+  param cheek_t = 12 mm in 10..13 mm "Spessore delle guance"
+  param lift = 3 mm in 2..5 mm "Aria sotto la testa"
+  param play = 0.3 mm in 0.2..0.5 mm "Gioco per lato, chiuso stringendo le viti"
+  let inner = drum.length / 2 + play
+  let axis_z = foot_t + lift + drum.d / 2
+  sketch foot_plan on xy { outline = rect(2 * (inner + cheek_t) + 10 mm, 46 mm, corner: 10 mm) }
+  foot = extrude(foot_plan, foot_t)
+  // Due guance arrotondate reggono la testa
+  sketch cheek_plan on yz(inner) {
+    tall = slot(from: [0, -20 mm], to: [0, axis_z], width: 36 mm)
+    below = rect(60 mm, 60 mm, center: [0, -29 mm])
+    outline = tall - below
+  }
+  cheek_r = extrude(cheek_plan, cheek_t)
+  soft_r = chamfer(edges(cheek_r.end, cheek_r.sides), 1.5 mm)
+  cheek_l = mirror(cheek_r + soft_r, across: yz)
+  // Teste delle viti M4 incassate
+  sketch pivot_plan on yz { outline = circle(d: 4.4 mm, center: [0, axis_z]) }
+  pivot = cut(pivot_plan)
+  sketch head_r on yz(inner + 3 mm + 12 mm) { outline = circle(d: 8.6 mm, center: [0, axis_z]) }
+  head_pocket_r = cut(head_r, depth: 12 mm)
+  sketch head_l on yz(-inner - 3 mm) { outline = circle(d: 8.6 mm, center: [0, axis_z]) }
+  head_pocket_l = cut(head_l, depth: 12 mm)
+  // Il cavo passa dal piede al corpo
+  sketch cable_plan on xy { outline = slot(from: [0, -11 mm], to: [0, 13 mm], width: 13 mm) }
+  cable_slot = cut(cable_plan)
+  sketch pilots on xy(11 mm) { outline = repeat(circle(d: 2.7 mm), at: grid(center: [0, 0], count: [2, 2], step: [67.6 mm, 26 mm])) }
+  pilot_holes = cut(pilots, depth: 11 mm)
+  soft_foot = fillet(edges(foot.top, foot.sides), 1.5 mm)
+  // why: raccordo alla radice delle guance, dove una spinta laterale staccherebbe gli strati
+  root_r = fillet(edges(foot.top, cheek_r), 3 mm)
+  root_l = fillet(edges(foot.top, cheek_l), 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pivot_axis = place(origin: [0, 0, axis_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_r = place(origin: [inner + 3 mm, 0, axis_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_l = place(origin: [-inner - 3 mm, 0, axis_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame under_a = place(origin: [33.8 mm, 13 mm, -3.5 mm], z: [0, 0, -1])
+  frame under_b = place(origin: [-33.8 mm, 13 mm, -3.5 mm], z: [0, 0, -1])
+  frame under_c = place(origin: [33.8 mm, -13 mm, -3.5 mm], z: [0, 0, -1])
+  frame under_d = place(origin: [-33.8 mm, -13 mm, -3.5 mm], z: [0, 0, -1])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

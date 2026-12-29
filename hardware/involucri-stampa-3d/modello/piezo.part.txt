@@ -1,0 +1,13 @@
+partdown 3
+part "Disco piezo" {
+  material "360 brass"
+  color "#c9a94e"
+  bought
+  designation "Disco piezo 27 mm (gia' vostro)"
+  
+  use disc = part("pad-disc.part")
+  sketch p on xy { outline = circle(d: disc.piezo_d) }
+  plate = extrude(p, 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame back = place(origin: [0, 0, 0.5 mm], z: [0, 0, 1])
+}

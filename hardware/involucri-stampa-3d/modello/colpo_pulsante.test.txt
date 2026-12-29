@@ -1,0 +1,90 @@
+{
+ "title": "Colpo sul pulsante",
+ "format": "5.161",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "pulsante.shell",
+ "inputs": [
+  "abs(pulsante.shell.roof - 5 mm) < 0.6 mm",
+  "abs(pulsante.shell.rib_h - 14 mm) < 2 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dee67qa2166136261;axis=z;parts=0l83p,28,6 0o4fb,1,0 2m1wj,1,0 3rjat,2,0 3uejp,2,0 49k5b,1,0 59s2d,1,0 9qti1,12,0 ac20g,1,0 c9ubn,1,0 cie9w,19,0 cj3aw,2,0 efgro,1,0 gud4t,1,0 gvx1u,1,0 h8vb9,2,0 kychm,8,2 m6422,2,1 n4b63,10,4 ojxsz,2,1 pi6xb,10,0 qusya,2,1 quypa,4,2 qv77l,1,0 qvyco,2,1 qzfe8,1,0 ryhdy,1,0 sdxnv,1,0 stak5,2,1 usome,1,0 v9ctb,1,0 vxy7s,1,0 x0iop,1,0 xn2uk,1,0 yk7b0,1,1 yud2a,1,0 z8pho,1,0 zeqq3,1,0;0l83p:contact=-78,78,-71.4,-60.9,-32.9,27.1,55.1,65.6,-65.6,-55.1,-27.1,32.9,60.9,71.4 -78,78,-60.9,-60.9,-8.9,-8.9,65.1,65.1,-55.1,-55.1,-3.1,-3.1,70.9,70.9 3.1,57,3.1,3.1,3.1,3.1,3.1,3.1,12,12,12,12,12,12;kychm:contact=-78,78,39.1,39.1,44.9,44.9 -78,78,-50.4,20.6,-44.6,26.4 3.1,57,3.1,3.1,8,8;m6422:contact=-78,78,54.2,78 -78,78,15.5,36.5 3.1,57,13.3,29.7;n4b63:contact=-78,78,-65.5,-65.5,0.5,0.5,-62.5,-62.5,3.5,3.5 -78,78,8.5,8.5,54.5,54.5,11.5,11.5,57.5,57.5 3.1,57,3.6,3.6,3.6,3.6,13,13,13,13;ojxsz:contact=-78,78,-78,78 -78,78,-78,78 3.1,57,3.1,24.5;qusya:contact=-78,78,-66,4 -78,78,8,58 3.1,57,10,18.4;quypa:contact=-78,78,38.8,38.8,45.2,45.2 -78,78,-50.3,20.8,-44.8,26.3 3.1,57,6.2,6.2,8.6,8.6;qvyco:contact=-78,78,23.5,60.5 -78,78,-52.7,28.7 3.1,57,3.1,3.1;stak5:contact=-78,78,28.8,55.3 -78,78,-36.3,12.3 3.1,57,3.1,19.9;yk7b0:contact=-78,78,-50,50 -78,78,-67,33 3.1,57,8,57;ojxsz:material=PETG;0l83p:material=304 stainless;abs(pulsante.shell.roof - 5 mm) < 0.6 mm @ pulsante.shell.roof:mm1:5 @ abs(pulsante.shell.roof-5) < 0.6=true;abs(pulsante.shell.rib_h - 14 mm) < 2 mm @ pulsante.shell.rib_h:mm1:14 @ abs(pulsante.shell.rib_h-14) < 2=true;yk7b0:layout=10000,0,0,-17,53.7,156,156,53.9;#=1p35s5z",
+  "touches": "0=1;0:ojxsz=1;1=1;1:ojxsz=1;1:0l83p=0.85;2=1;2:ojxsz=1;2:0l83p=0.85;3=1;3:ojxsz=1;3:0l83p=0.85;4=1;4:yk7b0=1;5=1;5:yk7b0=1;6=1;6:yk7b0=1;7=1;7:yk7b0=1",
+  "strength": "formed=",
+  "answer": "source=dee67qa2166136261;axis=z;solid=1347795658;strength=866428341;up=[0,0,1];asked=999666335;seconds=423",
+  "edges": "8kg8pg=x 46~46 -71.22~71.22 near max:71.22 max0:12.3,y -17~-17 -71.22~71.22 median min0:-29.3 max:71.22,z 57~57 57~57 near min:57 min:57|stem_opening hole [0,0,-1] from [-12.3,-29.3,53] to [12.3,-4.7,57] 0t7z-lpm3-51-@sf36;17e7ab7=x -46~-46 -71.22~71.22 near min:-71.22 min0:-12.3,y -17~-17 -71.22~71.22 median min0:-29.3 max:71.22,z 57~57 57~57 near min:57 min:57|stem_opening hole [0,0,-1] from [-12.3,-29.3,53] to [12.3,-4.7,57] 0t7z-lpm3-51-@sf36;3ip2q3=x 0~0 -71.22~71.22 median min0:-12.3 max:71.22,y -61~-61 -71.22~71.22 near min:-71.22 min0:-29.3,z 57~57 57~57 near min:57 min:57|stem_opening hole [0,0,-1] from [-12.3,-29.3,53] to [12.3,-4.7,57] 0t7z-lpm3-51-@sf36;11o0wfw=x 0~0 -71.22~71.22 median min0:-12.3 max:71.22,y 29~29 -71.22~71.22 median max0:-4.7 max:71.22,z 57~57 57~57 near min:57 min:57|stem_opening hole [0,0,-1] from [-12.3,-29.3,53] to [12.3,-4.7,57] 0t7z-lpm3-51-@sf36"
+ },
+ "partBox": [
+  [-78,-78,3.1],
+  [78,78,57]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Bordo",
+   "faces": [
+    "body flat [0,0,-1] from [-78,-78,4] to [78,78,4] 0t7z-lpm3-8-@rkz7"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Viti davanti",
+   "faces": [
+    "pilot_holes hole [0,0,-1] from [56.65,-59.35,3.1] to [59.35,-56.65,15] 0t7z-742g-314-c0qy-vhjh-@mmw0",
+    "pilot_holes hole [0,0,-1] from [-59.35,-59.35,3.1] to [-56.65,-56.65,15] 0t7z-qfq7-314-1egd-e6ho-@sf0n"
+   ]
+  },
+  {
+   "name": "Viti dietro",
+   "faces": [
+    "pilot_holes hole [0,0,-1] from [28.65,66.65,3.1] to [31.35,69.35,15] 0t7z-kach-314-3440-c0qy-@tcrq",
+    "pilot_holes hole [0,0,-1] from [-31.35,66.65,3.1] to [-28.65,69.35,15] 0t7z-5rdq-314-z2p1-1egd-@o0p1"
+   ]
+  },
+  {
+   "name": "Viti laterali",
+   "faces": [
+    "pilot_holes hole [0,0,-1] from [67.15,-7.35,3.1] to [69.85,-4.65,15] 0t7z-98ux-314-e6ho-z2p1-@c2kk",
+    "pilot_holes hole [0,0,-1] from [-69.85,-7.35,3.1] to [-67.15,-4.65,15] 0t7z-96x6-314-vhjh-3440-@njx7"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Flangia destra",
+   "faces": [
+    "body flat [0,0,1] from [-71.22,-71.22,57] to [71.22,71.22,57] 0t7z-lpm3-93-@c1ly"
+   ],
+   "spot": ["46 mm","-17 mm","57 mm"],
+   "force": [0,0,"-150 N"]
+  },
+  {
+   "name": "Flangia sinistra",
+   "faces": [
+    "body flat [0,0,1] from [-71.22,-71.22,57] to [71.22,71.22,57] 0t7z-lpm3-93-@c1ly"
+   ],
+   "spot": ["-46 mm","-17 mm","57 mm"],
+   "force": [0,0,"-150 N"]
+  },
+  {
+   "name": "Flangia davanti",
+   "faces": [
+    "body flat [0,0,1] from [-71.22,-71.22,57] to [71.22,71.22,57] 0t7z-lpm3-93-@c1ly"
+   ],
+   "spot": [0,"-61 mm","57 mm"],
+   "force": [0,0,"-150 N"]
+  },
+  {
+   "name": "Flangia dietro",
+   "faces": [
+    "body flat [0,0,1] from [-71.22,-71.22,57] to [71.22,71.22,57] 0t7z-lpm3-93-@c1ly"
+   ],
+   "spot": [0,"29 mm","57 mm"],
+   "force": [0,0,"-150 N"]
+  }
+ ]
+}

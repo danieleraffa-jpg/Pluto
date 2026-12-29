@@ -1,0 +1,24 @@
+partdown 3
+part "Modulo joystick GHI" {
+  mass 14 g
+  color "#26262b"
+  bought
+  designation "GHI Electronics Joystick (gia' vostro)"
+  
+  
+  // rough: 32 x 37 mm stimati dalla foto; z = 0 e' il retro della scheda.
+  sketch p on xy {
+    b = rect(32 mm, 37 mm, corner: 1 mm)
+    h = repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [25 mm, 30 mm]))
+    outline = b - h
+  }
+  pcb = extrude(p, 1.6 mm)
+  sketch s on pcb.top { outline = rect(16 mm, 17 mm) }
+  can = extrude(s, 12 mm)
+  sketch w on pcb.top { outline = rect(3 mm, 9 mm, center: [9 mm, 0]) + rect(9 mm, 3 mm, center: [0, -9.5 mm]) + rect(6 mm, 7 mm, center: [-11 mm, 0]) }
+  pots = extrude(w, 9 mm)
+  sketch o on can.top { outline = circle(d: 11 mm) }
+  mouth = cut(o, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  color can "#b9bcc2"
+}

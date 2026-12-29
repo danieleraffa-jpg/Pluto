@@ -1,0 +1,18 @@
+partdown 3
+part "Interruttore a bilanciere" {
+  mass 7 g
+  color "#26262b"
+  bought
+  designation "Interruttore KCD1 21 x 15 mm (gia' vostro)"
+  
+  
+  sketch p on xy { outline = rect(21 mm, 15 mm, corner: 1 mm) }
+  frame_plate = extrude(p, 2 mm)
+  sketch k on frame_plate.top { outline = rect(14 mm, 9 mm, corner: 1 mm) }
+  key = extrude(k, 2.5 mm)
+  sketch b on xy { outline = rect(18.8 mm, 12.6 mm) }
+  box = extrude(b, 14.5 mm, down: true)
+  sketch t on xy(-14.5 mm) { outline = rect(0.8 mm, 4.8 mm, center: [-5 mm, 0]) + rect(0.8 mm, 4.8 mm, center: [5 mm, 0]) }
+  tabs = extrude(t, 8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

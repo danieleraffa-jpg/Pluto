@@ -1,0 +1,15 @@
+partdown 3
+part "Fermacavo" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 3, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: cavo da circa 5 mm; la barretta lo schiaccia di circa 1 mm.
+  param pitch = 18 mm in 16..22 mm "Interasse delle viti"
+  sketch plan on xy { outline = slot(from: [-pitch / 2, 0], to: [pitch / 2, 0], width: 8 mm) }
+  bar = extrude(plan, 4 mm)
+  bolts = hole(bar.top, at: [[-pitch / 2, 0], [pitch / 2, 0]], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(bolts, at: bar.top)
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

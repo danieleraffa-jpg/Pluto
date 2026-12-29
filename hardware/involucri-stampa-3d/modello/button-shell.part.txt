@@ -1,0 +1,90 @@
+partdown 3
+part "Corpo pulsante" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  
+  use base = part("base.part")
+  param top = 57 mm "Altezza del corpo da terra"
+  param roof = 5 mm in 3..5 mm "Spessore del piano superiore"
+  param wall = 3 mm in 2.4..3.2 mm "Spessore delle pareti"
+  param lean = 3 deg in 1..5 deg "Inclinazione delle pareti"
+  param bevel = 4 mm in 2..5 mm "Smusso superiore"
+  let foot = base.plate_t
+
+  sketch body_plan on xy(foot) { outline = rect(base.side, base.side, corner: base.corner) }
+  body = extrude(body_plan, top - foot, draft: lean)
+  // Smusso ampio: niente spigoli sotto la mano e nessun supporto in stampa
+  top_bevel = chamfer(edges(body.top, body.sides), bevel)
+
+  // Vano interno; le colonnine restano piene e crescono verso il tetto
+  let post = formula(a, b, is: slot(from: a, to: b, width: base.post_d))
+  sketch cavity_plan on body.bottom {
+    room = rect(base.side - 2 * wall, base.side - 2 * wall, corner: base.corner - wall)
+    p1 = post([58 mm, 58 mm], [66 mm, 66 mm])
+    p2 = post([-58 mm, 58 mm], [-66 mm, 66 mm])
+    p3 = post([30 mm, -68 mm], [30 mm, -78 mm])
+    p4 = post([-30 mm, -68 mm], [-30 mm, -78 mm])
+    p5 = post([68.5 mm, 6 mm], [78 mm, 6 mm])
+    p6 = post([-68.5 mm, 6 mm], [-78 mm, 6 mm])
+    outline = room - p1 - p2 - p3 - p4 - p5 - p6
+  }
+  cavity = cut(cavity_plan, depth: top - foot - roof, draft: lean)
+  // Le colonnine scendono 1 mm nelle sedi della base e centrano il guscio
+  sketch tips on xy(foot + 0.5 mm) { outline = repeat(circle(d: base.post_d), at: base.corner_posts) }
+  post_tips = extrude(tips, 1.4 mm, down: true)
+  // Fori 2,7 mm per viti M3 che filettano la plastica
+  sketch pilots on xy(foot - 1 mm + 12 mm) { outline = repeat(circle(d: 2.7 mm), at: base.corner_posts) }
+  pilot_holes = cut(pilots, depth: 12 mm)
+
+  // Finestra dell'interruttore, sul lato lontano da chi gioca
+  // rough: foro standard KCD1 da 19,2 x 13 mm, da misurare sul pezzo vero.
+  param rocker_w = 19.2 mm in 18..22 mm "Larghezza foro interruttore"
+  param rocker_h = 13 mm in 12..15 mm "Altezza foro interruttore"
+  param rocker_z = 22 mm in 18..30 mm "Altezza da terra dell'interruttore"
+  frame rocker = place(origin: [base.side / 2 - (rocker_z - foot) * tan(lean), 26 mm, rocker_z], z: [cos(lean), 0, sin(lean)], x: [0, 1, 0])
+  sketch rocker_plan on rocker { outline = rect(rocker_w, rocker_h, corner: 0.2 mm) }
+  rocker_window = cut(rocker_plan, depth: 8 mm)
+  // Presa USB del Nano raggiungibile da fuori con lo spinotto
+  param usb_z = 17 mm in 12..22 mm "Altezza da terra della presa USB"
+  sketch usb_plan on yz(-90 mm + 25 mm) { outline = rect(15 mm, 11 mm, center: [33 mm, usb_z], corner: 3 mm) }
+  usb_port = cut(usb_plan, depth: 25 mm)
+
+  // rough: pulsante a cupola da 100 mm: foro 24-28 mm, circa 40 mm dietro il pannello (schede di vendita, non misurato).
+  param stem_hole = 24.6 mm in 23..29 mm "Foro per il gambo del pulsante"
+  param button_y = -17 mm in -20..-14 mm "Posizione del pulsante"
+  sketch stem_plan on xy { outline = circle(d: stem_hole, center: [0, button_y]) }
+  stem_opening = cut(stem_plan)
+
+  // Raccordo interno: il colpo si scarica sulle pareti senza spigoli vivi
+  inner_soft = fillet(edges(cavity.floor, cavity.walls), 3 mm)
+  // why: il dado del pulsante stringe solo pannelli fino a 5 mm, quindi il tetto resta sottile e lo rinforzano nervature.
+  param rib_h = 14 mm in 10..18 mm "Altezza delle nervature"
+  let rib = formula(a, b, is: slot(from: a, to: b, width: 5 mm))
+  sketch rib_plan on xy(top - roof - rib_h) {
+    seat_out = circle(d: 101 mm, center: [0, button_y])
+    seat_in = circle(d: 90 mm, center: [0, button_y])
+    hub_out = circle(d: 62 mm, center: [0, button_y])
+    hub_in = circle(d: 54 mm, center: [0, button_y])
+    r1 = rib([28.5 mm, button_y], [71 mm, button_y])
+    r2 = rib([-28.5 mm, button_y], [-71 mm, button_y])
+    r3 = rib([0, button_y - 28.5 mm], [0, -71 mm])
+    r4 = rib([0, button_y + 28.5 mm], [0, 71 mm])
+    r5 = rib([20.2 mm, button_y - 20.2 mm], [57 mm, button_y - 40 mm])
+    r6 = rib([-20.2 mm, button_y - 20.2 mm], [-57 mm, button_y - 40 mm])
+    r7 = rib([20.2 mm, button_y + 20.2 mm], [54 mm, 50 mm])
+    r8 = rib([-20.2 mm, button_y + 20.2 mm], [-54 mm, 50 mm])
+    outline = seat_out - seat_in + (hub_out - hub_in) + r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8
+  }
+  ribs = extrude(rib_plan, rib_h + 1 mm)
+  // Sotto il dado il pannello scende a 4 mm
+  param grip_t = 4 mm in 3..5 mm "Spessore stretto dal dado"
+  sketch grip_plan on xy(top - grip_t) { outline = circle(d: 46 mm, center: [0, button_y]) }
+  nut_seat = cut(grip_plan, depth: 1.2 mm)
+  frame button = place(origin: [0, button_y, top], z: [0, 0, 1])
+  
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [40 mm, 55 mm])
+
+}

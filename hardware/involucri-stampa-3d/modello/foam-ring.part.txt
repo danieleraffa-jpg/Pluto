@@ -1,0 +1,17 @@
+partdown 3
+part "Anello morbido" {
+  material "EVA foam" (density: 100 kg/m3)
+  color "#4b4a55"
+  bought
+  designation "Anello in EVA o gomma 113 x 123 mm, spessore 3,5 mm"
+  
+  use shell = part("pad-shell.part")
+  sketch p on xy {
+    a = circle(d: 123 mm)
+    b = circle(d: 113 mm)
+    outline = a - b
+  }
+  // Disegnato gia' compresso: 3,5 mm che diventano 3
+  band = extrude(p, shell.foam_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Pulsante a cupola 100 mm" {
+  material "ABS"
+  color "#1668d8"
+  bought
+  designation "Pulsante arcade a cupola 100 mm con microswitch (gia' vostro)"
+  
+  
+  // rough: sagoma dalle schede di vendita di pulsanti uguali; profondita' presa in eccesso.
+  param behind = 45 mm in 35..46 mm "Ingombro sotto il pannello"
+  param panel = 4 mm in 1..5 mm "Spessore del pannello"
+  sketch s on xz { outline = path([0, 0], line([50 mm, 0]), line([50 mm, 6 mm]), arc([44 mm, 11 mm], radius: 7 mm, way: ccw), line([42 mm, 11 mm]), arc([0, 42 mm], through: [28 mm, 35 mm])) }
+  dome = revolve(s, axis: y)
+  sketch stem_plan on xy { outline = circle(d: 23.8 mm) }
+  stem = extrude(stem_plan, 26 mm, down: true)
+  sketch nut_plan on xy(-panel) { outline = circle(d: 37 mm) }
+  nut = extrude(nut_plan, 8 mm, down: true)
+  sketch switch_plan on xy(-22 mm) { outline = rect(16 mm, 28 mm, center: [0, -2 mm]) }
+  microswitch = extrude(switch_plan, 18 mm, down: true)
+  sketch tab_plan on xy(-24 mm) { outline = rect(6.3 mm, 14 mm, center: [0, -22 mm]) }
+  tab = extrude(tab_plan, 1 mm, down: true)
+  sketch low_plan on xy(-39 mm) { outline = rect(6.3 mm, 1 mm, center: [0, -10 mm]) }
+  low_tab = extrude(low_plan, panel + behind - 39 mm, down: true)
+  frame flange = place(origin: [0, 0, 0], z: [0, 0, 1])
+  color stem.sides + nut + microswitch "#e9e9ea"
+}

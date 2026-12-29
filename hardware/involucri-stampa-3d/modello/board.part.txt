@@ -1,0 +1,26 @@
+partdown 3
+part "Millefori con Nano 33 IoT" {
+  mass 22 g
+  color "#1f7a55"
+  bought
+  designation "Millefori 5 x 7 cm con Arduino Nano 33 IoT (gia' vostra)"
+  
+  
+  sketch p on xy {
+    b = rect(70 mm, 50 mm)
+    h = repeat(circle(d: 2.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [66 mm, 46 mm]))
+    outline = b - h
+  }
+  perfboard = extrude(p, 1.6 mm)
+  // rough: posizione del Nano dalla foto, con la presa USB a circa 10 mm dal bordo corto.
+  sketch g on perfboard.top { outline = rect(45 mm, 18 mm, center: [-2.5 mm, 0]) }
+  nano = extrude(g, 4.1 mm)
+  sketch u on nano.top { outline = rect(6 mm, 7.6 mm, center: [-22 mm, 0]) }
+  usb = extrude(u, 2.7 mm)
+  sketch m on nano.top { outline = rect(14 mm, 10 mm, center: [12 mm, 0]) }
+  radio = extrude(m, 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  color nano "#1c3f7c"
+  color usb "#c9ccd2"
+  color radio "#c9ccd2"
+}

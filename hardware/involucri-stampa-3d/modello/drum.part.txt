@@ -1,0 +1,55 @@
+partdown 3
+part "Testa orientabile" {
+  // why: quote dal disegno ufficiale Benewake TFmini-S (42 x 15 x 16 mm, fori a 36 mm), che coincide con la foto.
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param d = 60 mm in 56..70 mm "Diametro della testa"
+  param length = 60 mm in 58..70 mm "Larghezza della testa"
+  param face = 22 mm in 21..24 mm "Distanza della faccia dal perno"
+  param sensor_l = 42 mm in 40..44 mm "Lunghezza del sensore con le alette"
+  param sensor_w = 15 mm in 14..17 mm "Larghezza del sensore"
+  param sensor_h = 16 mm in 15..18 mm "Altezza del sensore fino alle lenti"
+  param ear_pitch = 36 mm in 34..38 mm "Interasse delle viti del sensore"
+  param gap = 0.5 mm in 0.3..0.8 mm "Gioco attorno al sensore"
+  param bezel_t = 3 mm in 2.4..4 mm "Spessore della mascherina"
+  let seat_y = face - sensor_h
+  sketch round_plan on yz { outline = circle(d: d) }
+  barrel = extrude(round_plan, length, both: true)
+  soft_ends = fillet(edges(barrel.start + barrel.end, barrel.sides), 4 mm)
+  // Faccia piana con sede per la mascherina
+  sketch flat on xz(face + 20 mm) { outline = rect(length + 10 mm, d + 10 mm) }
+  front_flat = cut(flat, depth: 20 mm)
+  sketch bezel_seat on xz(face) { outline = rect(52 mm, 36 mm, corner: 5 mm) }
+  bezel_recess = cut(bezel_seat, depth: bezel_t)
+  // Tasca del sensore e spazio per il connettore laterale
+  sketch pocket_plan on xz(face) { outline = rect(sensor_l + 2 * gap, sensor_w + 2 * gap, corner: 1.5 mm) }
+  sensor_pocket = cut(pocket_plan, depth: sensor_h)
+  sketch plug_plan on xz(face) { outline = rect(15 mm, 11 mm, center: [0, -11 mm], corner: 1.5 mm) }
+  plug_room = cut(plug_plan, depth: sensor_h + 3 mm)
+  // Il cavo esce da sotto, verso l'asola del corpo
+  cable_way = cut(along: [[0, -8 mm, -11.5 mm], [0, 20 mm, -31 mm]], d: 9 mm)
+  // Fori 1,7 mm per le due viti M2 delle alette
+  sketch ear_plan on xz(seat_y) { outline = repeat(circle(d: 1.7 mm), at: [[-ear_pitch / 2, 0], [ear_pitch / 2, 0]]) }
+  ear_pilots = cut(ear_plan, depth: 8 mm)
+  sketch bezel_plan on xz(face - bezel_t) { outline = repeat(circle(d: 2.7 mm), at: grid(center: [0, 0], count: [2, 2], step: [41 mm, 26 mm])) }
+  bezel_pilots = cut(bezel_plan, depth: 9 mm)
+  // Perno: vite M4 per lato in un dado infilato da dietro
+  sketch bolt_r on yz(length / 2) { outline = circle(d: 4.4 mm) }
+  bolt_way_r = cut(bolt_r, depth: 10 mm)
+  sketch bolt_l on yz(-length / 2 + 10 mm) { outline = circle(d: 4.4 mm) }
+  bolt_way_l = cut(bolt_l, depth: 10 mm)
+  sketch nut_plan on xy(3.65 mm) {
+    a = rect(3.5 mm, 37 mm, center: [25.55 mm, 13.5 mm])
+    b = rect(3.5 mm, 37 mm, center: [-25.55 mm, 13.5 mm])
+    outline = a + b
+  }
+  nut_slots = cut(nut_plan, depth: 7.3 mm)
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame sensor = place(origin: [0, -seat_y, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bezel = place(origin: [0, -(face - bezel_t), 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_r = place(origin: [23.95 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame nut_l = place(origin: [-23.95 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(barrel.start, at: [0, 0])
+}

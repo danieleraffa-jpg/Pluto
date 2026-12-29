@@ -1,0 +1,81 @@
+partdown 3
+part "Corpo pad" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  use base = part("pad-base.part")
+  param slope = 18 deg in 10..25 deg "Inclinazione verso chi suona"
+  param front_h = 36 mm in 32..50 mm "Altezza davanti"
+  param wall = 3 mm in 2.4..4 mm "Spessore delle pareti"
+  param roof = 5 mm in 4..6 mm "Spessore del piano"
+  param bevel = 4 mm in 2..5 mm "Smusso superiore"
+  param opening_d = 112 mm in 90..114 mm "Apertura per il disco"
+  param foam_t = 3 mm in 2..4 mm "Spessore degli anelli morbidi compressi"
+  param flange_t = 3 mm in 3..4 mm "Spessore della flangia del disco"
+  let half = base.side / 2
+  let mid_z = front_h + half * tan(slope)
+  let well = foam_t * 2 + flange_t
+  let normal = [0, -sin(slope), cos(slope)]
+  sketch plan on xy(base.plate_t) { outline = rect(base.side, base.side, corner: [base.front_r, base.front_r, half - 0.01 mm, half - 0.01 mm]) }
+  body = extrude(plan, 100 mm)
+  // why: 18 gradi: comodo da colpire, e la spinta del colpo resta dentro i piedini.
+  sketch slope_plan on yz { above = polygon([[-120 mm, mid_z - 120 mm * tan(slope)], [120 mm, mid_z + 120 mm * tan(slope)], [120 mm, 200 mm], [-120 mm, 200 mm]]) }
+  face_cut = cut(slope_plan)
+  top_bevel = chamfer(edges(face_cut.walls, body.sides), bevel)
+  hollow = shell(open: body.bottom, wall: wall, except: [[face_cut.walls, roof]])
+  frame face = place(origin: [0, 0, mid_z], z: normal, x: [1, 0, 0])
+  frame under = place(origin: [0, roof * sin(slope), mid_z - roof * cos(slope)], z: normal, x: [1, 0, 0])
+  sketch opening_plan on face { outline = circle(d: opening_d) }
+  opening = cut(opening_plan, depth: 12 mm)
+  // Otto colonnine dietro il piano per l'anello che trattiene il disco
+  sketch ring_posts_plan on under { outline = repeat(circle(d: 8 mm), at: ring(center: [0, 0], d: 134 mm, count: 8, start: 22.5 deg)) }
+  ring_posts = extrude(ring_posts_plan, well + 0.5 mm, down: true, from: -0.5 mm)
+  frame ring_seat = place(origin: [0, (roof + well) * sin(slope), mid_z - (roof + well) * cos(slope)], z: [0, sin(slope), -cos(slope)], x: [1, 0, 0])
+  sketch ring_pilot_plan on ring_seat { outline = repeat(circle(d: 2.7 mm), at: ring(center: [0, 0], d: 134 mm, count: 8, start: 22.5 deg)) }
+  ring_pilots = cut(ring_pilot_plan, depth: 11.5 mm)
+  // Colonnine per la base: coniche in alto, cosi' si stampano senza supporti
+  sketch g_low on xy(base.plate_t + 0.4 mm) { outline = repeat(circle(d: base.post_d), at: base.post_at) }
+  posts_low = extrude(g_low, 1.4 mm, down: true)
+  sketch ga0 on xy(base.plate_t) { outline = slot(from: [57 mm, -57 mm], to: [70 mm, -70 mm], width: base.post_d) }
+  sketch gb0 on xy(base.plate_t + 15 mm) { outline = slot(from: [57 mm, -57 mm], to: [70 mm, -70 mm], width: base.post_d) }
+  sketch gc0 on xy(base.plate_t + 28 mm) { outline = slot(from: [70 mm, -70 mm], to: [83 mm, -83.0 mm], width: base.post_d) }
+  post0 = extrude(ga0, 15 mm)
+  gus0 = loft([gb0, gc0])
+  sketch ga1 on xy(base.plate_t) { outline = slot(from: [-57 mm, -57 mm], to: [-70 mm, -70 mm], width: base.post_d) }
+  sketch gb1 on xy(base.plate_t + 15 mm) { outline = slot(from: [-57 mm, -57 mm], to: [-70 mm, -70 mm], width: base.post_d) }
+  sketch gc1 on xy(base.plate_t + 28 mm) { outline = slot(from: [-70 mm, -70 mm], to: [-83 mm, -83.0 mm], width: base.post_d) }
+  post1 = extrude(ga1, 15 mm)
+  gus1 = loft([gb1, gc1])
+  sketch ga2 on xy(base.plate_t) { outline = slot(from: [69 mm, 12 mm], to: [82 mm, 14 mm], width: base.post_d) }
+  sketch gb2 on xy(base.plate_t + 15 mm) { outline = slot(from: [69 mm, 12 mm], to: [82 mm, 14 mm], width: base.post_d) }
+  sketch gc2 on xy(base.plate_t + 28 mm) { outline = slot(from: [82 mm, 14 mm], to: [95 mm, 16.0 mm], width: base.post_d) }
+  post2 = extrude(ga2, 15 mm)
+  gus2 = loft([gb2, gc2])
+  sketch ga3 on xy(base.plate_t) { outline = slot(from: [-69 mm, 12 mm], to: [-82 mm, 14 mm], width: base.post_d) }
+  sketch gb3 on xy(base.plate_t + 15 mm) { outline = slot(from: [-69 mm, 12 mm], to: [-82 mm, 14 mm], width: base.post_d) }
+  sketch gc3 on xy(base.plate_t + 28 mm) { outline = slot(from: [-82 mm, 14 mm], to: [-95 mm, 16.0 mm], width: base.post_d) }
+  post3 = extrude(ga3, 15 mm)
+  gus3 = loft([gb3, gc3])
+  sketch ga4 on xy(base.plate_t) { outline = slot(from: [30 mm, 63.3 mm], to: [36 mm, 74.5 mm], width: base.post_d) }
+  sketch gb4 on xy(base.plate_t + 15 mm) { outline = slot(from: [30 mm, 63.3 mm], to: [36 mm, 74.5 mm], width: base.post_d) }
+  sketch gc4 on xy(base.plate_t + 28 mm) { outline = slot(from: [36 mm, 74.5 mm], to: [42 mm, 85.7 mm], width: base.post_d) }
+  post4 = extrude(ga4, 15 mm)
+  gus4 = loft([gb4, gc4])
+  sketch ga5 on xy(base.plate_t) { outline = slot(from: [-30 mm, 63.3 mm], to: [-36 mm, 74.5 mm], width: base.post_d) }
+  sketch gb5 on xy(base.plate_t + 15 mm) { outline = slot(from: [-30 mm, 63.3 mm], to: [-36 mm, 74.5 mm], width: base.post_d) }
+  sketch gc5 on xy(base.plate_t + 28 mm) { outline = slot(from: [-36 mm, 74.5 mm], to: [-42 mm, 85.7 mm], width: base.post_d) }
+  post5 = extrude(ga5, 15 mm)
+  gus5 = loft([gb5, gc5])
+  // Toglie cio' che le mensole coniche lasciano fuori dalla parete
+  sketch trim_plan on xy(base.plate_t + 60 mm) { outline = rect(base.side, base.side, corner: [base.front_r, base.front_r, half - 0.01 mm, half - 0.01 mm]) }
+  trimmed = cut(trim_plan, depth: 60 mm, outside: true)
+  sketch pilots on xy(base.plate_t - 1 mm + 12 mm) { outline = repeat(circle(d: 2.7 mm), at: base.post_at) }
+  pilot_holes = cut(pilots, depth: 12 mm)
+  // Uscita del cavo, dietro in basso
+  sketch exit_plan on xz(-90 mm + 25 mm) { outline = rect(7 mm, 16 mm, center: [0, 3 mm], corner: 3.4 mm) }
+  cable_exit = cut(exit_plan, depth: 25 mm)
+  soft_opening = fillet(edges(opening.walls, face_cut.walls), 1.2 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(face_cut.wall(above.edge[0]), at: [0, -70 mm, 40 mm])
+}

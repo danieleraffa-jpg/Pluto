@@ -1,0 +1,44 @@
+partdown 3
+part "Corpo joystick" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  use base = part("joy-base.part")
+  use dome = part("dome.part")
+  param top = 50 mm in 48..54 mm "Altezza del corpo da terra"
+  param roof = 4 mm in 3..5 mm "Spessore del piano superiore"
+  param wall = 3 mm in 2.4..4 mm "Spessore delle pareti"
+  param lean = 3 deg in 1..5 deg "Inclinazione delle pareti"
+  param bevel = 4 mm in 2..5 mm "Smusso superiore"
+  param gap = 0.8 mm in 0.6..1.5 mm "Fessura attorno alla cupola"
+  let foot = base.plate_t
+  let h = base.pivot_z
+  let rs = dome.r + gap
+  sketch plan on xy(foot) { outline = circle(d: base.d) }
+  body = extrude(plan, top - foot, draft: lean)
+  top_bevel = chamfer(edges(body.top, body.sides), bevel)
+  let lug = formula(t, is: turn(slot(from: [base.post_r, 0], to: [base.post_r + 10 mm, 0], width: base.post_d), t))
+  sketch cavity_plan on body.bottom {
+    room = circle(d: base.d - 2 * wall)
+    a0 = lug(0 deg)
+    a1 = lug(60 deg)
+    a2 = lug(120 deg)
+    a3 = lug(180 deg)
+    a4 = lug(240 deg)
+    a5 = lug(300 deg)
+    outline = room - a0 - a1 - a2 - a3 - a4 - a5
+  }
+  cavity = cut(cavity_plan, depth: top - foot - roof, draft: lean)
+  // Sede sferica: lascia passare la cupola ma ne trattiene il bordo piu' largo
+  sketch ball_plan on xz { outline = path([0, h - rs], arc([0, h + rs], through: [rs, h])) }
+  ball_seat = cut(ball_plan, axis: y)
+  sketch tips on xy(foot + 0.5 mm) { outline = repeat(circle(d: base.post_d), at: base.post_at) }
+  post_tips = extrude(tips, 1.4 mm, down: true)
+  sketch pilots on xy(foot - 1 mm + 12 mm) { outline = repeat(circle(d: 2.7 mm), at: base.post_at) }
+  pilot_holes = cut(pilots, depth: 12 mm)
+  sketch exit_plan on xz(-90 mm + 20 mm) { outline = rect(7 mm, 16 mm, center: [0, 3 mm], corner: 3.4 mm) }
+  cable_exit = cut(exit_plan, depth: 20 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [66 mm, 0])
+}

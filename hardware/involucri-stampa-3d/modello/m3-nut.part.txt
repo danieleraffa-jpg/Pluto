@@ -1,0 +1,15 @@
+partdown 3
+part "Dado M3" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+  designation "Dado ISO 4032 M3, fermato nella sede con una goccia di colla"
+  
+  sketch s on xy {
+    hex = ngon(6, across: 5.5 mm)
+    bore = circle(d: 3 mm)
+    outline = hex - bore
+  }
+  nut = extrude(s, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Anello di ritegno" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use shell = part("pad-shell.part")
+  param thick = 4 mm in 3..5 mm "Spessore dell'anello"
+  sketch plan on xy {
+    outer = circle(d: 142 mm)
+    inner = circle(d: shell.opening_d - 6 mm)
+    outline = outer - inner
+  }
+  plate = extrude(plan, thick)
+  bolts = hole(plate.top, at: ring(center: [0, 0], d: 134 mm, count: 8, start: 22.5 deg), d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(bolts, at: plate.top)
+  frame print_bed = place(plate.bottom, at: [62 mm, 0])
+}

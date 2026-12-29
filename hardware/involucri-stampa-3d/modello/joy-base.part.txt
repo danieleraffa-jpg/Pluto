@@ -1,0 +1,58 @@
+partdown 3
+part "Base joystick" {
+  material "PETG"
+  color "#E8A33D"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param d = 160 mm in 150..176 mm "Diametro del corpo"
+  param ring = 10 mm in 6..14 mm "Sporgenza dell'anello"
+  param plate_t = 4 mm in 4..6 mm "Spessore della base"
+  param post_d = 10 mm in 10..12 mm "Diametro delle colonnine viti"
+  // rough: modulo GHI Gadgeteer: fori 3,2 mm su griglia da 5 mm; 25 x 30 stimato dalla foto.
+  param hole_x = 25 mm in 20..35 mm "Interasse fori modulo, lato corto"
+  param hole_y = 30 mm in 20..40 mm "Interasse fori modulo, lato lungo"
+  param pivot_h = 7.6 mm in 5..12 mm "Altezza del perno sopra il retro della scheda GHI"
+  param pivot_z = 30 mm in 29..36 mm "Altezza del perno da terra"
+  let post_r = 70.5 mm
+  let post_at = ring(center: [0, 0], d: 2 * post_r, count: 6)
+  let posts = [[post_r, 0 mm, 0 mm], [post_r / 2, post_r * sin(60 deg), 0 mm], [-post_r / 2, post_r * sin(60 deg), 0 mm], [-post_r, 0 mm, 0 mm], [-post_r / 2, -post_r * sin(60 deg), 0 mm], [post_r / 2, -post_r * sin(60 deg), 0 mm]]
+  let cap_r = 42 mm
+  let c = cap_r * sin(45 deg)
+  let board_z = pivot_z - pivot_h
+  sketch plan on xy { outline = circle(d: d + 2 * ring) }
+  plate = extrude(plan, plate_t)
+  soft_ring = fillet(edges(plate.top, plate.sides), 2 mm)
+  soft_foot = chamfer(edges(plate.bottom, plate.sides), 0.8 mm)
+  sketch seats on xy(plate_t) { outline = repeat(circle(d: post_d + 0.6 mm), at: post_at) }
+  post_seats = cut(seats, depth: 1 mm)
+  shell_screws = hole(plate.bottom, at: posts, d: 3.4 mm, countersink_d: 6.6 mm)
+  // Quattro viti dal basso per la calotta che porta il peso della mano
+  cap_screws = hole(plate.bottom, at: [[c, c, 0 mm], [-c, c, 0 mm], [-c, -c, 0 mm], [c, -c, 0 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  // Colonnine del modulo joystick, viti M3
+  sketch module_plan on xy(plate_t - 0.5 mm) { outline = repeat(circle(d: 7.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [hole_x, hole_y])) }
+  module_posts = extrude(module_plan, board_z - plate_t + 0.5 mm)
+  sketch module_pilots on xy(board_z) { outline = repeat(circle(d: 2.7 mm), at: grid(center: [0, 0], count: [2, 2], step: [hole_x, hole_y])) }
+  module_holes = cut(module_pilots, depth: 12 mm)
+  // Fermacavo
+  sketch saddle_plan on xy(plate_t - 0.5 mm) { outline = repeat(circle(d: 8 mm), at: [[-9 mm, 67 mm], [9 mm, 67 mm]]) }
+  saddle = extrude(saddle_plan, 4.5 mm)
+  sketch saddle_pilots on xy(plate_t + 4 mm) { outline = repeat(circle(d: 2.7 mm), at: [[-9 mm, 67 mm], [9 mm, 67 mm]]) }
+  saddle_holes = cut(saddle_pilots, depth: 6.8 mm)
+  sketch feet_plan on xy(1.5 mm) { outline = repeat(circle(d: 12.4 mm), at: ring(center: [0, 0], d: 160 mm, count: 6, start: 30 deg)) }
+  feet_seats = cut(feet_plan, depth: 1.5 mm)
+  // Fori nell'anello per fissarlo a una tavola quando serve
+  sketch table_plan on xy { outline = repeat(circle(d: 4.5 mm), at: ring(center: [0, 0], d: 170 mm, count: 3, start: 0 deg)) }
+  table_holes = cut(table_plan)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pivot = place(origin: [0, 0, pivot_z], z: [0, 0, 1])
+  frame module = place(origin: [0, 0, board_z], z: [0, 0, 1])
+  frame screws = axis(shell_screws, at: plate.bottom)
+  frame cap_bolts = axis(cap_screws, at: plate.bottom)
+  frame clamp = place(origin: [0, 67 mm, plate_t + 4 mm], z: [0, 0, 1])
+  frame feet = spin(place(origin: [80 mm * cos(30 deg), 80 mm * sin(30 deg), 1.5 mm], z: [0, 0, 1]), count: 6, about: z)
+  frame module_a = place(origin: [hole_x / 2, hole_y / 2, board_z + 1.6 mm], z: [0, 0, 1])
+  frame module_b = place(origin: [-hole_x / 2, hole_y / 2, board_z + 1.6 mm], z: [0, 0, 1])
+  frame module_c = place(origin: [hole_x / 2, -hole_y / 2, board_z + 1.6 mm], z: [0, 0, 1])
+  frame module_d = place(origin: [-hole_x / 2, -hole_y / 2, board_z + 1.6 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

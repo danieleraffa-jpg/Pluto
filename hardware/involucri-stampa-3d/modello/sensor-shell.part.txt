@@ -1,0 +1,66 @@
+partdown 3
+part "Corpo sensore" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  
+  use base = part("base.part")
+  param top = 40 mm "Altezza del corpo da terra"
+  param roof = 3.5 mm in 3..5 mm "Spessore del piano superiore"
+  param wall = 3 mm in 2.4..3.2 mm "Spessore delle pareti"
+  param lean = 3 deg in 1..5 deg "Inclinazione delle pareti"
+  param bevel = 4 mm in 2..5 mm "Smusso superiore"
+  let foot = base.plate_t
+
+  sketch body_plan on xy(foot) { outline = rect(base.side, base.side, corner: base.corner) }
+  body = extrude(body_plan, top - foot, draft: lean)
+  // Smusso ampio: niente spigoli sotto la mano e nessun supporto in stampa
+  top_bevel = chamfer(edges(body.top, body.sides), bevel)
+
+  // Vano interno; le colonnine restano piene e crescono verso il tetto
+  let post = formula(a, b, is: slot(from: a, to: b, width: base.post_d))
+  sketch cavity_plan on body.bottom {
+    room = rect(base.side - 2 * wall, base.side - 2 * wall, corner: base.corner - wall)
+    p1 = post([58 mm, 58 mm], [66 mm, 66 mm])
+    p2 = post([-58 mm, 58 mm], [-66 mm, 66 mm])
+    p3 = post([30 mm, -68 mm], [30 mm, -78 mm])
+    p4 = post([-30 mm, -68 mm], [-30 mm, -78 mm])
+    p5 = post([68.5 mm, 6 mm], [78 mm, 6 mm])
+    p6 = post([-68.5 mm, 6 mm], [-78 mm, 6 mm])
+    outline = room - p1 - p2 - p3 - p4 - p5 - p6
+  }
+  cavity = cut(cavity_plan, depth: top - foot - roof, draft: lean)
+  // Le colonnine scendono 1 mm nelle sedi della base e centrano il guscio
+  sketch tips on xy(foot + 0.5 mm) { outline = repeat(circle(d: base.post_d), at: base.corner_posts) }
+  post_tips = extrude(tips, 1.4 mm, down: true)
+  // Fori 2,7 mm per viti M3 che filettano la plastica
+  sketch pilots on xy(foot - 1 mm + 12 mm) { outline = repeat(circle(d: 2.7 mm), at: base.corner_posts) }
+  pilot_holes = cut(pilots, depth: 12 mm)
+
+  // Finestra dell'interruttore, sul lato lontano da chi gioca
+  // rough: foro standard KCD1 da 19,2 x 13 mm, da misurare sul pezzo vero.
+  param rocker_w = 19.2 mm in 18..22 mm "Larghezza foro interruttore"
+  param rocker_h = 13 mm in 12..15 mm "Altezza foro interruttore"
+  param rocker_z = 22 mm in 18..30 mm "Altezza da terra dell'interruttore"
+  frame rocker = place(origin: [base.side / 2 - (rocker_z - foot) * tan(lean), 26 mm, rocker_z], z: [cos(lean), 0, sin(lean)], x: [0, 1, 0])
+  sketch rocker_plan on rocker { outline = rect(rocker_w, rocker_h, corner: 0.2 mm) }
+  rocker_window = cut(rocker_plan, depth: 8 mm)
+  // Presa USB del Nano raggiungibile da fuori con lo spinotto
+  param usb_z = 17 mm in 12..22 mm "Altezza da terra della presa USB"
+  sketch usb_plan on yz(-90 mm + 25 mm) { outline = rect(15 mm, 11 mm, center: [33 mm, usb_z], corner: 3 mm) }
+  usb_port = cut(usb_plan, depth: 25 mm)
+
+  param head_y = -10 mm in -20..10 mm "Posizione della testa orientabile"
+  // Asola del cavo, nascosta sotto la testa orientabile
+  sketch cable_plan on xy { outline = slot(from: [0, head_y - 11 mm], to: [0, head_y + 13 mm], width: 13 mm) }
+  cable_slot = cut(cable_plan)
+  // Quattro viti dall'interno fissano la forcella
+  sketch yoke_bolts on xy { outline = repeat(circle(d: 3.4 mm), at: grid(center: [0, head_y], count: [2, 2], step: [67.6 mm, 26 mm])) }
+  yoke_holes = cut(yoke_bolts)
+  frame yoke_seat = place(origin: [0, head_y, top], z: [0, 0, 1])
+  
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [40 mm, 55 mm])
+
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Base pad" {
+  material "PETG"
+  color "#E8A33D"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param side = 156 mm in 150..170 mm "Larghezza del corpo"
+  param front_r = 36 mm in 30..44 mm "Raggio degli angoli davanti"
+  param ring = 10 mm in 6..14 mm "Sporgenza dell'anello"
+  param plate_t = 4 mm in 4..6 mm "Spessore della base"
+  param post_d = 10 mm in 10..12 mm "Diametro delle colonnine viti"
+  let post_at = [[57 mm, -57 mm], [-57 mm, -57 mm], [69 mm, 12 mm], [-69 mm, 12 mm], [30 mm, 63.3 mm], [-30 mm, 63.3 mm]]
+  let posts = [[57 mm, -57 mm, 0 mm], [-57 mm, -57 mm, 0 mm], [69 mm, 12 mm, 0 mm], [-69 mm, 12 mm, 0 mm], [30 mm, 63.3 mm, 0 mm], [-30 mm, 63.3 mm, 0 mm]]
+  // why: la pianta ad arco (dritta davanti, tonda dietro) riprende il pad originale.
+  let arch = formula(w, r, is: rect(w, w, corner: [r, r, w / 2 - 0.01 mm, w / 2 - 0.01 mm]))
+  sketch plan on xy { outline = arch(side + 2 * ring, front_r + ring) }
+  plate = extrude(plan, plate_t)
+  soft_ring = fillet(edges(plate.top, plate.sides), 2 mm)
+  soft_foot = chamfer(edges(plate.bottom, plate.sides), 0.8 mm)
+  sketch seats on xy(plate_t) { outline = repeat(circle(d: post_d + 0.6 mm), at: post_at) }
+  post_seats = cut(seats, depth: 1 mm)
+  shell_screws = hole(plate.bottom, at: posts, d: 3.4 mm, countersink_d: 6.6 mm)
+  // Fermacavo: una barretta avvitata blocca il cavo dentro la scatola
+  sketch saddle_plan on xy(plate_t - 0.5 mm) { outline = repeat(circle(d: 8 mm), at: [[-9 mm, 58 mm], [9 mm, 58 mm]]) }
+  saddle = extrude(saddle_plan, 4.5 mm)
+  sketch saddle_pilots on xy(plate_t + 4 mm) { outline = repeat(circle(d: 2.7 mm), at: [[-9 mm, 58 mm], [9 mm, 58 mm]]) }
+  saddle_holes = cut(saddle_pilots, depth: 6.8 mm)
+  sketch feet_plan on xy(1.5 mm) { outline = repeat(circle(d: 12.4 mm), at: [[70 mm, -68 mm], [-70 mm, -68 mm], [57 mm, 54 mm], [-57 mm, 54 mm], [0, 78 mm]]) }
+  feet_seats = cut(feet_plan, depth: 1.5 mm)
+  // Fori nell'anello per fissarlo a una tavola quando serve
+  sketch table_plan on xy { outline = repeat(circle(d: 4.5 mm), at: [[83 mm, -30 mm], [-83 mm, -30 mm]]) }
+  table_holes = cut(table_plan)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(shell_screws, at: plate.bottom)
+  frame clamp = place(origin: [0, 58 mm, plate_t + 4 mm], z: [0, 0, 1])
+  frame feet_a = place(origin: [70 mm, -68 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_b = place(origin: [-70 mm, -68 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_c = place(origin: [57 mm, 54 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_d = place(origin: [-57 mm, 54 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_e = place(origin: [0, 78 mm, 1.5 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

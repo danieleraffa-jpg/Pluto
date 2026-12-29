@@ -1,0 +1,99 @@
+partdown 3
+part "Base elettronica" {
+  // why: la stessa base serve al pulsante e al sensore, cosi' ricambi e manutenzione sono identici.
+  material "PETG"
+  color "#E8A33D"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param side = 156 mm in 150..170 mm "Lato del corpo"
+  param corner = 40 mm in 36..46 mm "Raggio degli angoli del corpo"
+  param ring = 10 mm in 6..14 mm "Sporgenza dell'anello"
+  param plate_t = 4 mm in 4..6 mm "Spessore della base"
+  param post_d = 11 mm in 10..13 mm "Diametro delle colonnine viti"
+  // rough: millefori standard 5 x 7 cm, riconosciuta dal numero di fori in foto.
+  param board_l = 70 mm in 60..76 mm "Lunghezza della millefori"
+  param board_w = 50 mm in 40..52 mm "Larghezza della millefori"
+  param board_inset = 2 mm in 1.5..4 mm "Distanza dei fori dal bordo della millefori"
+  param board_up = 6 mm in 4..8 mm "Altezza dei piedini della scheda"
+  param batt_w = 27.5 mm in 26.5..29 mm "Larghezza vano pila 9V"
+  param batt_l = 60 mm in 56..60 mm "Lunghezza vano pila 9V con clip"
+  param door_t = 2.4 mm in 2..2.4 mm "Spessore dello sportello pila"
+
+  let corner_posts = [[58 mm, -58 mm], [-58 mm, -58 mm], [30 mm, 68 mm], [-30 mm, 68 mm], [68.5 mm, -6 mm], [-68.5 mm, -6 mm]]
+  let posts = [[58 mm, -58 mm, 0 mm], [-58 mm, -58 mm, 0 mm], [30 mm, 68 mm, 0 mm], [-30 mm, 68 mm, 0 mm], [68.5 mm, -6 mm, 0 mm], [-68.5 mm, -6 mm, 0 mm]]
+  let board_c = [-31 mm, 33 mm]
+  let batt_c = [42 mm, -12 mm]
+  let nut_at = batt_l / 2 + 5.5 mm
+
+  sketch plan on xy { outline = rect(side + 2 * ring, side + 2 * ring, corner: corner + ring) }
+  plate = extrude(plan, plate_t)
+  // Bordo morbido dell'anello, senza spigoli da toccare
+  soft_ring = fillet(edges(plate.top, plate.sides), 2 mm)
+  soft_foot = chamfer(edges(plate.bottom, plate.sides), 0.8 mm)
+
+  // Sedi che centrano le colonnine del guscio
+  sketch seats on xy(plate_t) { outline = repeat(circle(d: post_d + 0.6 mm), at: corner_posts) }
+  post_seats = cut(seats, depth: 1 mm)
+  // Sei viti dal basso chiudono il guscio
+  shell_screws = hole(plate.bottom, at: posts, d: 3.4 mm, countersink_d: 6.6 mm)
+
+  // Piedini per avvitare la millefori con viti M2
+  sketch board_feet on xy(plate_t - 0.5 mm) { outline = repeat(circle(d: 5.5 mm), at: grid(center: board_c, count: [2, 2], step: [board_l - 2 * board_inset, board_w - 2 * board_inset])) }
+  board_posts = extrude(board_feet, board_up + 0.5 mm)
+  sketch board_pilots on xy(plate_t + board_up) { outline = repeat(circle(d: 1.7 mm), at: grid(center: board_c, count: [2, 2], step: [board_l - 2 * board_inset, board_w - 2 * board_inset])) }
+  board_holes = cut(board_pilots, depth: board_up + 1 mm)
+
+  // Pareti e traverse che trattengono la pila; sotto la chiude lo sportello
+  sketch well on xy(plate_t - 0.5 mm) {
+    outer = rect(batt_w + 4 mm, batt_l + 4 mm, center: batt_c, corner: 2 mm)
+    inner = rect(batt_w, batt_l, center: batt_c)
+    outline = outer - inner
+  }
+  batt_well = extrude(well, 18.5 mm)
+  sketch bars on xy(plate_t + 17.5 mm) { outline = repeat(rect(batt_w + 4 mm, 7 mm), at: [[42 mm, -30 mm], [42 mm, 2 mm]]) }
+  batt_bars = extrude(bars, 3 mm)
+  sketch opening on xy(plate_t + 1 mm) { outline = rect(batt_w, batt_l, center: batt_c) }
+  batt_opening = cut(opening, depth: plate_t + 1 mm)
+  // Passaggio dei fili della clip
+  sketch wires on yz(20 mm + 14 mm) { outline = rect(9 mm, 14 mm, center: [12 mm, 19 mm], corner: 2 mm) }
+  wire_gap = cut(wires, depth: 14 mm)
+
+  // Rialzi con dado M3 incassato: lo sportello si apre solo col cacciavite
+  sketch nut_plan on xy(plate_t - 0.5 mm) { outline = repeat(circle(d: 11 mm), at: [[42 mm, -12 mm - nut_at], [42 mm, -12 mm + nut_at]]) }
+  nut_boss = extrude(nut_plan, 5.5 mm)
+  sketch hexes on xy(plate_t + 5 mm) { outline = repeat(ngon(6, across: 5.7 mm), at: [[42 mm, -12 mm - nut_at], [42 mm, -12 mm + nut_at]]) }
+  nut_pockets = cut(hexes, depth: 2.8 mm)
+  sketch door_seat on xy(door_t) { outline = rect(batt_w + 10 mm, batt_l + 22 mm, center: batt_c, corner: 6 mm) }
+  door_recess = cut(door_seat, depth: door_t)
+  sketch door_bolts on xy { outline = repeat(circle(d: 3.4 mm), at: [[42 mm, -12 mm - nut_at], [42 mm, -12 mm + nut_at]]) }
+  door_bolts_cut = cut(door_bolts)
+
+  // Sedi dei piedini in gomma, sotto l'anello
+  sketch feet_plan on xy(1.5 mm) { outline = repeat(circle(d: 12.4 mm), at: mirrored([[69 mm, 69 mm]], across: both)) }
+  feet_seats = cut(feet_plan, depth: 1.5 mm)
+  // Asole per la fascetta che scarica gli strappi sul cavo USB
+  sketch tie on xy { outline = repeat(rect(4.6 mm, 2.4 mm, corner: 1 mm), at: [[-83 mm, 26.5 mm], [-83 mm, 39.5 mm]]) }
+  tie_slots = cut(tie)
+
+  // Fori nell'anello per fissarlo a una tavola quando serve
+  sketch table_plan on xy { outline = repeat(circle(d: 4.5 mm), at: [[83 mm, -30 mm], [-83 mm, -30 mm]]) }
+  table_holes = cut(table_plan)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(shell_screws, at: plate.bottom)
+  frame board = place(origin: [-31 mm, 33 mm, plate_t + board_up], z: [0, 0, 1])
+  frame battery = place(origin: [42 mm, -12 mm, door_t], z: [0, 0, 1])
+  frame feet_a = place(origin: [69 mm, 69 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_b = place(origin: [-69 mm, 69 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_c = place(origin: [69 mm, -69 mm, 1.5 mm], z: [0, 0, 1])
+  frame feet_d = place(origin: [-69 mm, -69 mm, 1.5 mm], z: [0, 0, 1])
+  frame door_a = place(origin: [42 mm, -12 mm - nut_at, 0], z: [0, 0, -1])
+  frame door_b = place(origin: [42 mm, -12 mm + nut_at, 0], z: [0, 0, -1])
+  frame nut_a = place(origin: [42 mm, -12 mm - nut_at, plate_t + 2.2 mm], z: [0, 0, 1])
+  frame nut_b = place(origin: [42 mm, -12 mm + nut_at, plate_t + 2.2 mm], z: [0, 0, 1])
+  frame board_screw_a = place(origin: [-31 mm + board_l / 2 - board_inset, 33 mm + board_w / 2 - board_inset, plate_t + board_up + 1.6 mm], z: [0, 0, 1])
+  frame board_screw_b = place(origin: [-31 mm - board_l / 2 + board_inset, 33 mm + board_w / 2 - board_inset, plate_t + board_up + 1.6 mm], z: [0, 0, 1])
+  frame board_screw_c = place(origin: [-31 mm + board_l / 2 - board_inset, 33 mm - board_w / 2 + board_inset, plate_t + board_up + 1.6 mm], z: [0, 0, 1])
+  frame board_screw_d = place(origin: [-31 mm - board_l / 2 + board_inset, 33 mm - board_w / 2 + board_inset, plate_t + board_up + 1.6 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [-60 mm, 0])
+}

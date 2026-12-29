@@ -1,0 +1,24 @@
+partdown 3
+part "Sensore TFmini-S" {
+  mass 5 g
+  color "#26262b"
+  bought
+  designation "Benewake TFmini-S (gia' vostro)"
+  
+  
+  sketch b on xy { outline = rect(33 mm, 15 mm, corner: 1.5 mm) }
+  box = extrude(b, 11 mm)
+  sketch e on xy {
+    ears = polygon([[-21 mm, -1.6 mm], [-16 mm, -6 mm], [16 mm, -6 mm], [21 mm, -1.6 mm], [21 mm, 1.6 mm], [16 mm, 6 mm], [-16 mm, 6 mm], [-21 mm, 1.6 mm]])
+    holes = circle(d: 2.35 mm, center: [-18 mm, 0]) + circle(d: 2.35 mm, center: [18 mm, 0])
+    outline = ears - holes
+  }
+  ears = extrude(e, 5 mm)
+  sketch l on box.top { outline = circle(d: 9.4 mm, center: [-5 mm, 0]) + circle(d: 10.4 mm, center: [5 mm, 0]) }
+  lenses = extrude(l, 5 mm)
+  sketch p on xy { outline = rect(9 mm, 7 mm, center: [0, -10 mm]) }
+  plug = extrude(p, 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame ear_l = place(origin: [-18 mm, 0, 5 mm], z: [0, 0, 1])
+  frame ear_r = place(origin: [18 mm, 0, 5 mm], z: [0, 0, 1])
+}

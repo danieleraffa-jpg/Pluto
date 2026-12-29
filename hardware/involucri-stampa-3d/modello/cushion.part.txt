@@ -1,0 +1,13 @@
+partdown 3
+part "Cuscinetto da colpire" {
+  material "EVA foam" (density: 100 kg/m3)
+  color "#33323b"
+  bought
+  designation "Gommapiuma a celle chiuse diametro 50 x 5 mm, incollata"
+  
+  use disc = part("pad-disc.part")
+  sketch p on xy { outline = circle(d: disc.cushion_d) }
+  pad = extrude(p, 5 mm)
+  soft = fillet(edges(pad.top, pad.sides), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

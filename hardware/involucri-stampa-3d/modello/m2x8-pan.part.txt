@@ -1,0 +1,12 @@
+partdown 3
+part "Vite M2X8 PAN" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+  designation "Vite M2 x 8 testa bombata, inox"
+  
+  // z = 0 e' il piano di appoggio della testa
+  sketch s on xz { outline = polygon([[0, -1.4 mm], [0.9 mm, -1.4 mm], [1.5 mm, -0.5999999999999999 mm], [1.5 mm, 0], [1 mm, 0], [1 mm, 8 mm], [0, 8 mm]]) }
+  screw = revolve(s, axis: y)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

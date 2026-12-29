@@ -1,0 +1,46 @@
+partdown 3
+part "Disco del pad" {
+  material "PETG"
+  color "#7C4FD6"
+  made by print(walls: 6, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  use shell = part("pad-shell.part")
+  param gap = 1 mm in 0.8..1.5 mm "Aria attorno al disco"
+  param proud = 2 mm in 0..4 mm "Quanto sporge dal piano"
+  param skin = 6 mm in 5..7 mm "Spessore della superficie colpita"
+  // rough: piezo da circa 27 mm in foto; la sede accetta fino a 35 mm.
+  param piezo_d = 27 mm in 20..35 mm "Diametro del piezo"
+  param cushion_d = 50 mm in 40..70 mm "Diametro del cuscinetto"
+  let d = shell.opening_d - 2 * gap
+  let low = -(shell.roof + shell.foam_t + shell.flange_t)
+  let deck = proud - skin
+  // z = 0 e' il piano del corpo
+  sketch cup_plan on xy(low) { outline = circle(d: d) }
+  cup = extrude(cup_plan, proud - low)
+  sketch hollow_plan on xy(low + deck - low) { outline = circle(d: d - 13 mm) }
+  hollow = cut(hollow_plan, depth: deck - low)
+  inner_soft = fillet(edges(hollow.start, hollow.walls), 3 mm)
+  // Raggi sotto la superficie colpita
+  sketch rib_plan on xy(deck - 5 mm) { outline = spin(rect(30 mm, 4 mm, center: [35 mm, 0]), count: 6) }
+  ribs = extrude(rib_plan, 5.5 mm)
+  // Flangia prigioniera tra due anelli morbidi: il disco non esce e non tocca il guscio
+  sketch flange_plan on xy(low) {
+    big = circle(d: d + 13 mm)
+    small = circle(d: d - 13 mm)
+    outline = big - small
+  }
+  flange = extrude(flange_plan, shell.flange_t)
+  soft_top = fillet(edges(cup.top, cup.sides), 2 mm)
+  sketch cushion_plan on xy(proud) { outline = circle(d: cushion_d + 0.6 mm) }
+  cushion_seat = cut(cushion_plan, depth: 1.5 mm)
+  // Due colonnine per la barretta che preme il piezo contro la superficie colpita
+  sketch boss_plan on xy(deck + 0.5 mm) { outline = repeat(circle(d: 8 mm), at: [[-22.5 mm, 0], [22.5 mm, 0]]) }
+  bosses = extrude(boss_plan, 6.5 mm, down: true)
+  sketch boss_pilots on xy(deck - 6 mm + 7.5 mm) { outline = repeat(circle(d: 2.7 mm), at: [[-22.5 mm, 0], [22.5 mm, 0]]) }
+  boss_holes = cut(boss_pilots, depth: 7.5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame piezo = place(origin: [0, 0, deck], z: [0, 0, -1])
+  frame bar = place(origin: [0, 0, deck - 6 mm], z: [0, 0, -1])
+  frame cushion = place(origin: [0, 0, proud - 1.5 mm], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, proud], z: [0, 0, 1])
+}

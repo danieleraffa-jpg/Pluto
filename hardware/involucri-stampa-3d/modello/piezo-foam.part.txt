@@ -1,0 +1,12 @@
+partdown 3
+part "Tampone del piezo" {
+  material "EVA foam" (density: 100 kg/m3)
+  color "#4b4a55"
+  bought
+  designation "Gommapiuma EVA diametro 20 x 6 mm"
+  
+  sketch p on xy { outline = circle(d: 20 mm) }
+  // Disegnata gia' compressa: 6 mm che diventano 5,5
+  pad = extrude(p, 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

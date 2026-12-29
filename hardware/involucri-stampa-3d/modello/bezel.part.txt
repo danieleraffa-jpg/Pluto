@@ -1,0 +1,20 @@
+partdown 3
+part "Mascherina sensore" {
+  material "PETG"
+  color "#7C4FD6"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use drum = part("drum.part")
+  param fit = 0.25 mm in 0.15..0.4 mm "Gioco nella sede"
+  // why: le lenti arrivano a filo e la finestra le lascia libere, senza bordi davanti al fascio.
+  param lens_l = 21 mm in 20..24 mm "Lunghezza della finestra lenti"
+  param lens_w = 11.4 mm in 10.8..13 mm "Altezza della finestra lenti"
+  sketch plan on xy { outline = rect(52 mm - 2 * fit, 36 mm - 2 * fit, corner: 5 mm - fit) }
+  plate = extrude(plan, drum.bezel_t)
+  sketch lens_plan on xy { outline = slot(from: [-(lens_l - lens_w) / 2, 0], to: [(lens_l - lens_w) / 2, 0], width: lens_w) }
+  lens_window = cut(lens_plan)
+  screws_in = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [41 mm, 26 mm]), d: 3.4 mm, countersink_d: 6.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(screws_in, at: plate.top)
+  frame print_bed = place(plate.bottom, at: [0, 12 mm])
+}

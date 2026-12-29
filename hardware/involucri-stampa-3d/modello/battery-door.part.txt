@@ -1,0 +1,15 @@
+partdown 3
+part "Sportello pila" {
+  material "PETG"
+  color "#E8A33D"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use base = part("base.part")
+  param fit = 0.3 mm in 0.2..0.5 mm "Gioco nella sede"
+  sketch plan on xy { outline = rect(base.batt_w + 10 mm - 2 * fit, base.batt_l + 22 mm - 2 * fit, corner: 6 mm - fit) }
+  door = extrude(plan, base.door_t)
+  // Due viti M3 a testa svasata, a filo
+  door_screws = hole(door.bottom, at: [[0, -base.nut_at], [0, base.nut_at]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(door.top, at: [0, 0])
+}

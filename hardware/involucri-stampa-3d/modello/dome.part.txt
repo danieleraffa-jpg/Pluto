@@ -1,0 +1,26 @@
+partdown 3
+part "Cupola" {
+  // why: sfera centrata sul perno del joystick: inclinandosi, la fessura col bordo resta sempre uguale e non pizzica.
+  material "PETG"
+  color "#7C4FD6"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param r = 60 mm in 55..62 mm "Raggio della cupola"
+  param wall = 3 mm in 2.4..4 mm "Spessore della cupola"
+  param neck_r = 8 mm in 7..10 mm "Raggio del collo"
+  param reach = 94 deg in 92..98 deg "Quanto scende il bordo"
+  param stem_d = 10 mm in 8..11 mm "Diametro dell'attacco"
+  // why: la molla limita a pochi newton la spinta sullo stelo, poi il peso passa alla calotta.
+  param spring_top = 32 mm in 28..36 mm "Fondo della sede della molla"
+  param neck_low = 12.5 mm in 11..18 mm "Altezza del collo sul perno"
+  let ri = r - wall
+  // z = 0 e' il perno del joystick
+  sketch half on xz {
+    outline = path([0, r], arc([r * sin(reach), r * cos(reach)], through: [r * sin(50 deg), r * cos(50 deg)]),
+      line([ri * sin(reach), ri * cos(reach)]),
+      arc([neck_r, sqrt(ri * ri - neck_r * neck_r)], through: [ri * sin(50 deg), ri * cos(50 deg)]),
+      line([neck_r, neck_low]), line([stem_d / 2 + 0.2 mm, neck_low]), line([stem_d / 2 + 0.2 mm, spring_top]), line([0, spring_top]))
+  }
+  dome = revolve(half, axis: y)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

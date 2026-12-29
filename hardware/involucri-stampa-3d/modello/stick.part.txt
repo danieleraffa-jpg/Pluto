@@ -1,0 +1,13 @@
+partdown 3
+part "Stelo del joystick" {
+  material "1018 steel"
+  color "#b9bcc2"
+  bought
+  designation ""
+  
+  use coupler = part("coupler.part")
+  // Fa parte del modulo GHI: disegnato a parte perche' si muove con la cupola
+  sketch s on xy { outline = rect(coupler.tab_w, coupler.tab_t) }
+  tab = extrude(s, coupler.tab_top)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

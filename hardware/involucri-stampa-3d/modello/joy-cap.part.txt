@@ -1,0 +1,43 @@
+partdown 3
+part "Calotta di appoggio" {
+  // why: porta il peso della mano e ferma l'inclinazione, al posto del piccolo joystick.
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use base = part("joy-base.part")
+  use dome = part("dome.part")
+  param press = 0.8 mm in 0.5..1.5 mm "Corsa per il clic prima dell'appoggio"
+  param max_tilt = 18 deg in 12..22 deg "Inclinazione massima della cupola"
+  param wall = 5 mm in 4..5.5 mm "Spessore"
+  let ro = dome.ri - press
+  let rin = ro - wall
+  let ao = max_tilt + asin(dome.neck_r / ro)
+  let ai = max_tilt + asin(dome.neck_r / rin)
+  let side_r = ro * sin(62 deg)
+  let h = base.pivot_z
+  let inner_r = side_r - wall
+  sketch half on xz {
+    outline = path([ro * sin(ao), h + ro * cos(ao)], arc([side_r, h + ro * cos(62 deg)], through: [ro * sin(45 deg), h + ro * cos(45 deg)]),
+      line([side_r, base.plate_t]), line([inner_r, base.plate_t]), line([inner_r, h + sqrt(rin * rin - inner_r * inner_r)]),
+      arc([rin * sin(ai), h + rin * cos(ai)], through: [rin * sin(45 deg), h + rin * cos(45 deg)]))
+  }
+  cap = revolve(half, axis: y)
+  // Colonnine interne per le viti dal basso
+  let lug = formula(a, b, is: slot(from: a, to: b, width: 10 mm))
+  let k = sin(45 deg)
+  sketch lug_plan on xy(base.plate_t) {
+    a = lug([base.cap_r * k, base.cap_r * k], [47.5 mm * k, 47.5 mm * k])
+    b = lug([-base.cap_r * k, base.cap_r * k], [-47.5 mm * k, 47.5 mm * k])
+    e = lug([-base.cap_r * k, -base.cap_r * k], [-47.5 mm * k, -47.5 mm * k])
+    f = lug([base.cap_r * k, -base.cap_r * k], [47.5 mm * k, -47.5 mm * k])
+    outline = (a + b + e + f) & circle(r: side_r - 0.2 mm)
+  }
+  lugs = extrude(lug_plan, 18 mm)
+  sketch pilots on xy(base.plate_t + 11 mm) { outline = repeat(circle(d: 2.7 mm), at: ring(center: [0, 0], d: 2 * base.cap_r, count: 4, start: 45 deg)) }
+  pilot_holes = cut(pilots, depth: 11 mm)
+  // Passaggio del cavo del modulo
+  sketch cable_plan on xz(-60 mm + 30 mm) { outline = rect(14 mm, 16 mm, center: [0, 8 mm], corner: 3 mm) }
+  cable_gap = cut(cable_plan, depth: 30 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

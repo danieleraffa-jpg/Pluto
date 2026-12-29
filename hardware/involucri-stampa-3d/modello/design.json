@@ -1,0 +1,5 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-29T11:29:55.641Z"},"title":"Involucri sensori Pluto","units":"metric","couldInjure":true,"risks":["injury"],"suggest":[
+{"title":"Build it","about":"Stampa e montaggio passo per passo"},
+{"title":"Try it","about":"I quattro oggetti in uso su un tavolo"},
+{"title":"Prova ribaltamento","about":"Stima: quanto forte prima che scivoli?"},
+{"title":"Confronta stelo","about":"Attacchi per misure diverse dello stelo"}],"safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-29T15:50:45.864Z"}}

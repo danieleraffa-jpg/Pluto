@@ -1,0 +1,13 @@
+partdown 3
+part "Barretta del piezo" {
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 3, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = slot(from: [-22.5 mm, 0], to: [22.5 mm, 0], width: 11 mm) }
+  bar = extrude(plan, 4 mm)
+  bolts = hole(bar.top, at: [[-22.5 mm, 0], [22.5 mm, 0]], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screws = axis(bolts, at: bar.top)
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

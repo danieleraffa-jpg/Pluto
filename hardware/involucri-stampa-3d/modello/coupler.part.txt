@@ -1,0 +1,24 @@
+partdown 3
+part "Attacco stelo" {
+  // why: gira libero nel collo, cosi' chi torce la cupola non torce lo stelo del joystick.
+  material "PETG"
+  color "#EFE8DB"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use dome = part("dome.part")
+  // rough: larghezza e spessore dello stelo letti dalla foto; altezza ipotizzata. Prime misure da prendere.
+  param tab_w = 4.7 mm in 2..7 mm "Larghezza dello stelo"
+  param tab_t = 1.2 mm in 0.6..5 mm "Spessore dello stelo"
+  param tab_top = 14 mm in 11..20 mm "Punta dello stelo sopra il perno"
+  param fit = 0.15 mm in 0.05..0.3 mm "Gioco per lato sullo stelo"
+  let low = 8.5 mm
+  sketch flange_plan on xy(low) { outline = circle(d: 12 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch stem_plan on xy(low) { outline = circle(d: dome.stem_d) }
+  stem = extrude(stem_plan, 13.5 mm)
+  sketch slot_plan on xy(low + tab_top - low) { outline = rect(tab_w + 2 * fit, tab_t + 2 * fit) }
+  tab_slot = cut(slot_plan, depth: tab_top - low)
+  soft_top = chamfer(edges(stem.top, stem.sides), 0.8 mm)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(stem.top, at: [0, 0])
+}
