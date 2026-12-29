@@ -1,6 +1,7 @@
 // Genera la "libreria" di suoni a tema (natura, animali, giungla, festa...)
 // in assets/samples/libreria/. Tutto sintetizzato via codice: nessuna
-// registrazione di terzi. Le melodie (Tanti auguri, Fra Martino, Brilla
+// registrazione di terzi (tranne cane, gatto, mucca, pecora, rana e grillo,
+// che sono registrazioni CC0 e NON si generano qui: vedi README.md). Le melodie (Tanti auguri, Fra Martino, Brilla
 // brilla stellina) sono di pubblico dominio, riarrangiate qui a carillon.
 //
 // Uso: node gen-libreria.js — il risultato e' sempre identico (il rumore usa
@@ -116,7 +117,8 @@ const chirp = (dur, from, to, wobble = 0, rate = 30) =>
   );
 
 function kick() {
-  return shape(tone(0.3, (t) => 48 + 110 * Math.exp(-t / 0.03)), perc(0.002, 0.11));
+  const out = shape(tone(0.35, (t) => 75 + 190 * Math.exp(-t / 0.035), 2), perc(0.002, 0.12));
+  return mix(out, shape(filter(noise(0.03), "bp", 1800, 1), perc(0.001, 0.006)), 0, 0.5); // colpo del battente
 }
 const hat = (decay) => shape(filter(noise(0.15), "hp", 6500), perc(0.001, decay));
 function clap() {
@@ -187,69 +189,6 @@ const SOUNDS = {
     mix(out, chirp(0.5, 3900, 3500, 450, 24), 0.85, 0.8);
     for (const at of [1.7, 1.86, 2.02, 2.18]) mix(out, chirp(0.11, 5000, 3600), at, 0.6);
     mix(out, chirp(0.25, 2800, 3900), 2.5, 0.8);
-    return out;
-  },
-
-  // Animali
-  cane() {
-    const out = silence(1);
-    for (const at of [0, 0.42]) {
-      const bark = voice(
-        0.24,
-        (t) => 230 + 260 * Math.sin(Math.PI * Math.min(1, t / 0.2)),
-        [[(t) => 650 + 500 * Math.sin(Math.PI * Math.min(1, t / 0.2)), 3, 1], [1700, 4, 0.6], [2900, 5, 0.25]],
-        0.7
-      );
-      mix(out, shape(bark, (t) => hold(0.24, 0.012, 0.14)(t)), at);
-    }
-    return out;
-  },
-  gatto() {
-    const d = 0.95;
-    const open = (t) => Math.sin(Math.PI * Math.min(1, t / d));
-    return shape(
-      voice(
-        d,
-        (t) => 430 + 270 * open(t) + 8 * Math.sin(TAU * 7 * t),
-        [[(t) => 500 + 700 * open(t), 4, 1], [(t) => 2300 - 700 * (t / d), 6, 0.7], [3300, 6, 0.3]],
-        0.06
-      ),
-      hold(d, 0.12, 0.35)
-    );
-  },
-  mucca() {
-    const d = 1.8;
-    return shape(
-      voice(
-        d,
-        (t) => 125 + 40 * Math.sin(Math.PI * Math.min(1, t / 1.5)) + 2 * Math.sin(TAU * 6 * t),
-        [[(t) => 280 + 380 * Math.min(1, t / 0.7), 3, 1], [(t) => 750 + 400 * Math.min(1, t / 0.7), 5, 0.5], [2300, 6, 0.12]],
-        0.15
-      ),
-      hold(d, 0.25, 0.5)
-    );
-  },
-  pecora() {
-    const d = 1.1;
-    return shape(
-      voice(d, (t) => 310 - 40 * (t / d) + 18 * Math.sin(TAU * 8.5 * t), [[750, 4, 1], [1700, 5, 0.8], [2700, 6, 0.3]], 0.12),
-      (t) => hold(d, 0.06, 0.3)(t) * (0.65 + 0.35 * Math.sin(TAU * 8.5 * t))
-    );
-  },
-  rana() {
-    const out = silence(1.3);
-    for (const at of [0, 0.6]) {
-      const d = 0.42;
-      const croak = voice(d, (t) => 95 + 45 * (t / d), [[(t) => 500 + 300 * (t / d), 5, 1], [1500, 6, 0.6]], 0.15);
-      mix(out, shape(croak, (t) => hold(d, 0.03, 0.08)(t) * (0.55 + 0.45 * Math.sin(TAU * 32 * t))), at);
-    }
-    return out;
-  },
-  grillo() {
-    const out = silence(2.4);
-    for (let g = 0; g < 4; g++) {
-      for (let p = 0; p < 4; p++) mix(out, shape(tone(0.035, 4300), hold(0.035, 0.006, 0.02)), g * 0.6 + p * 0.05);
-    }
     return out;
   },
 
@@ -471,10 +410,25 @@ const SOUNDS = {
 
 // --- Scrittura -------------------------------------------------------------
 
+// Le casse di un tablet non riproducono quasi nulla sotto i 250 Hz: un suono
+// tutto grave (cassa, tuono...) risulta muto, anche se il file e' a posto.
+// Una leggera saturazione aggiunge armoniche piu' acute, che l'orecchio
+// associa alla nota grave; poi si alleggeriscono i bassi.
+function audibleOnTablet(samples) {
+  const rms = (x) => Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length);
+  const highs = (x) => filter(filter(x, "hp", 250), "hp", 250);
+  if (rms(highs(samples)) > 0.5 * rms(samples)) return samples; // gia' ben udibile
+  const peak = samples.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  const warm = samples.map((v) => Math.tanh((5 * v) / peak + 0.4) - Math.tanh(0.4));
+  const out = highs(warm);
+  return mix(out, warm, 0, 0.25);
+}
+
 // Livello uniforme e prudente: limita sia il picco sia il volume medio, cosi'
 // nessun suono "salta fuori" rispetto agli altri. Sfuma anche i bordi, per
 // evitare click udibili.
 function finish(samples) {
+  samples = audibleOnTablet(samples);
   const edge = Math.floor(SR * 0.004);
   const n = samples.length;
   for (let i = 0; i < edge; i++) samples[n - 1 - i] *= i / edge;
@@ -510,7 +464,9 @@ function writeWav(filePath, samples) {
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 Object.entries(SOUNDS).forEach(([name, make], i) => {
-  seed = 1000 + i;
+  // I 6 animali (dopo i 6 suoni della natura) sono ora registrazioni vere: si
+  // salta il loro posto, cosi' gli altri suoni restano identici a prima.
+  seed = 1000 + (i < 6 ? i : i + 6);
   const samples = finish(make());
   if (samples.some((s) => !Number.isFinite(s))) throw new Error(`${name}: valori non validi`);
   writeWav(path.join(OUT_DIR, `${name}.wav`), samples);

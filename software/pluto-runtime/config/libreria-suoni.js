@@ -2,7 +2,8 @@
 // nell'editor (editor.html), alla voce "Scegli dalla libreria".
 //
 // I temi riprendono l'idea delle categorie del Soundbeam 6, ma i suoni sono
-// originali, sintetizzati via codice (vedi assets/samples/gen-libreria.js).
+// originali, sintetizzati via codice (vedi assets/samples/gen-libreria.js),
+// tranne gli Animali: registrazioni vere CC0 di BigSoundBank (vedi README.md).
 //
 // Per aggiungere un suono: copia il file in assets/samples/ e aggiungi qui
 // una riga [percorso, nome leggibile, emoji].

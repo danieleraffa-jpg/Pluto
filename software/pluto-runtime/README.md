@@ -53,7 +53,9 @@ Per i campioni audio, il pulsante **"Carica file audio…"** accanto al campo "C
 
 Il campo **"Scegli dalla libreria"** dell'editor elenca i suoni pronti divisi per tema (natura, animali, giungla, effetti, tempo, sport, compleanno e canzoni, ballo...), ispirati alle categorie del Soundbeam 6. Sceglierne uno lo fa sentire subito e aggiorna anche l'icona del riquadro. Gli stessi suoni sono già montati nei preset a tema selezionabili da "Set di suoni".
 
-I suoni sono originali e sintetizzati ([`gen-libreria.js`](assets/samples/gen-libreria.js)), non registrazioni Soundbeam; le melodie sono di pubblico dominio. Le voci degli animali sono quindi stilizzate: per averle realistiche servono registrazioni vere, da caricare con "Carica file audio…". Restano fuori **voci di bambini** (serve registrarle, con consenso) e **celebrità** (diritti). L'elenco si modifica in [`config/libreria-suoni.js`](config/libreria-suoni.js).
+I suoni sono originali e sintetizzati ([`gen-libreria.js`](assets/samples/gen-libreria.js)), non registrazioni Soundbeam; le melodie sono di pubblico dominio. I versi di scimmia, leone e pappagallo sono quindi stilizzati: per averli realistici servono registrazioni vere, da caricare con "Carica file audio…". Restano fuori **voci di bambini** (serve registrarle, con consenso) e **celebrità** (diritti). L'elenco si modifica in [`config/libreria-suoni.js`](config/libreria-suoni.js).
+
+Il tema **Animali** usa invece registrazioni vere di Joseph Sardin, [BigSoundBank](https://bigsoundbank.com/licenses.html), licenza CC0: cane (n. 0682), gatto (1890), mucca (2382), pecora (2343), rana (0819), grillo (0425). Sono state tagliate e uniformate nel volume; il grillo è anche rallentato di circa 3 volte, perché l'originale canta a 12-17 kHz, troppo acuto per molti anziani e per le casse del tablet.
 
 ## Cosa manca (prossimi passi)
 

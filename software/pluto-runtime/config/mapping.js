@@ -733,7 +733,7 @@ window.PLUTO_PRESETS = {
           label: "Raggio 2",
           type: "raggio",
           trigger: "retrigger",
-          scale: [55, 58, 60, 63, 65],
+          scale: [60, 62, 64, 67, 69],
           sample: "assets/samples/libreria/cassa.wav",
           waveform: "sine",
           color: "#3c8dbc",
