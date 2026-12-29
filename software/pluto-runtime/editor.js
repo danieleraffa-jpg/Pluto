@@ -80,13 +80,7 @@ const UNLOCK_KEY = "pluto-editor-unlocked";
 
   const CHANNEL_KEYS = ["1", "2", "3", "4", "radar", "switchSeriale"];
   const NOTE_NAMES = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
-  const KNOWN_SAMPLES = [
-    "assets/samples/campana.wav",
-    "assets/samples/marimba.wav",
-    "assets/samples/legno.wav",
-    "assets/samples/metallo.wav",
-    "assets/samples/cristallo.wav",
-  ];
+  const LIBRERIA = window.PLUTO_LIBRERIA; // vedi config/libreria-suoni.js
 
   function noteName(midi) {
     const octave = Math.floor(midi / 12) - 1;
@@ -412,6 +406,37 @@ const UNLOCK_KEY = "pluto-editor-unlocked";
         channelForm.appendChild(row);
       }
 
+      // Libreria di suoni pronti, divisi per tema: scegliendone uno si
+      // compilano campione e icona, e lo si sente subito.
+      const librarySelect = document.createElement("select");
+      librarySelect.setAttribute("aria-label", "Scegli dalla libreria");
+      librarySelect.appendChild(new Option("— scegli un suono —", ""));
+      for (const [theme, sounds] of Object.entries(LIBRERIA)) {
+        const group = document.createElement("optgroup");
+        group.label = theme;
+        for (const [path, name, icon] of sounds) group.appendChild(new Option(`${icon} ${name}`, path));
+        librarySelect.appendChild(group);
+      }
+      const syncLibrarySelect = () => {
+        librarySelect.value = cfg.sample || "";
+        if (librarySelect.selectedIndex === -1) librarySelect.value = ""; // file caricato a mano: non e' in libreria
+      };
+      syncLibrarySelect();
+      librarySelect.addEventListener("change", () => {
+        if (!librarySelect.value) {
+          syncLibrarySelect();
+          return;
+        }
+        const sound = Object.values(LIBRERIA).flat().find(([path]) => path === librarySelect.value);
+        cfg.sample = sound[0];
+        cfg.icon = sound[2];
+        sampleInput.value = cfg.sample;
+        iconInput.value = cfg.icon;
+        markDirty();
+        previewNote(cfg, 60);
+      });
+      addField("Scegli dalla libreria", librarySelect);
+
       // Campione audio
       const sampleInput = document.createElement("input");
       sampleInput.type = "text";
@@ -420,11 +445,12 @@ const UNLOCK_KEY = "pluto-editor-unlocked";
       sampleInput.value = cfg.sample || "";
       sampleInput.addEventListener("input", () => {
         cfg.sample = sampleInput.value.trim();
+        syncLibrarySelect();
         markDirty();
       });
       const datalist = document.createElement("datalist");
       datalist.id = "sampleSuggestions";
-      for (const path of KNOWN_SAMPLES) {
+      for (const [path] of Object.values(LIBRERIA).flat()) {
         const option = document.createElement("option");
         option.value = path;
         datalist.appendChild(option);
@@ -462,6 +488,7 @@ const UNLOCK_KEY = "pluto-editor-unlocked";
           const data = await res.json();
           cfg.sample = data.path;
           sampleInput.value = data.path;
+          syncLibrarySelect();
           markDirty();
           saveStatus.textContent = `Campione caricato in ${data.path} — ricordati di salvare il preset`;
         } catch (err) {

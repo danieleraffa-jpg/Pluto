@@ -49,6 +49,12 @@ I controlli **Volume / Muto / Pan** impostati qui sono il mix di base salvato ne
 
 Per i campioni audio, il pulsante **"Carica file audio…"** accanto al campo "Campione audio" permette di scegliere un file `.wav`/`.mp3`/`.ogg` dal dispositivo e caricarlo direttamente in `assets/samples/`, senza doverlo copiare a mano — funziona sul tablet (via il piccolo endpoint di scrittura `POST /api/upload-sample/` aggiunto a `termux/pluto-server.js`, raggiungibile solo da `127.0.0.1`, mai dalla rete) e da PC quando si usa quel server. Se invece l'editor gira su un server che non espone quell'endpoint (es. un server di sviluppo generico), il caricamento fallisce con un messaggio chiaro: resta comunque possibile copiare il file a mano e scrivere il percorso nel campo di testo.
 
+### Libreria di suoni a tema
+
+Il campo **"Scegli dalla libreria"** dell'editor elenca i suoni pronti divisi per tema (natura, animali, giungla, effetti, tempo, sport, compleanno e canzoni, ballo...), ispirati alle categorie del Soundbeam 6. Sceglierne uno lo fa sentire subito e aggiorna anche l'icona del riquadro. Gli stessi suoni sono già montati nei preset a tema selezionabili da "Set di suoni".
+
+I suoni sono originali e sintetizzati ([`gen-libreria.js`](assets/samples/gen-libreria.js)), non registrazioni Soundbeam; le melodie sono di pubblico dominio. Le voci degli animali sono quindi stilizzate: per averle realistiche servono registrazioni vere, da caricare con "Carica file audio…". Restano fuori **voci di bambini** (serve registrarle, con consenso) e **celebrità** (diritti). L'elenco si modifica in [`config/libreria-suoni.js`](config/libreria-suoni.js).
+
 ## Cosa manca (prossimi passi)
 
 - Suoni veri al posto dei campioni segnaposto (scelti dal musicista) — basta sostituire i file in `assets/samples/`, l'infrastruttura per suonarli c'è già.

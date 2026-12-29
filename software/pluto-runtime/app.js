@@ -359,6 +359,19 @@
 
   const SAMPLE_BASE_NOTE = 60; // Do centrale: i file .wav sono registrati a questa altezza
   const sampleCache = {}; // url -> Promise<AudioBuffer>
+  const activeSamples = new Set(); // { source, gain, channel } in riproduzione, per poterli fermare
+  // Oltre questa durata (secondi) un campione non si sovrappone a se' stesso:
+  // premere piu' volte una tavoletta con una canzone la fa ripartire da capo,
+  // invece di accavallarne tante copie sfasate.
+  const LONG_SAMPLE_SECONDS = 2.5;
+
+  function fadeOutSample(voice) {
+    const now = audioCtx.currentTime;
+    voice.gain.gain.setValueAtTime(voice.gain.gain.value, now);
+    voice.gain.gain.linearRampToValueAtTime(0, now + 0.06);
+    voice.source.stop(now + 0.08);
+    activeSamples.delete(voice);
+  }
 
   function loadSample(url) {
     if (!sampleCache[url]) {
@@ -369,7 +382,7 @@
     return sampleCache[url];
   }
 
-  // I campioni sono "fire and forget": ogni trigger parte una nuova
+  // I campioni brevi sono "fire and forget": ogni trigger parte una nuova
   // riproduzione che si esaurisce da sola (come un vero strumento a
   // percussione/mallet), senza bisogno di una voce da fermare esplicitamente.
   async function playSample(channel, cfg, midiNote) {
@@ -382,6 +395,12 @@
       source.playbackRate.value = Math.pow(2, (midiNote - SAMPLE_BASE_NOTE) / 12);
       gain.gain.value = 0.9;
       source.connect(gain).connect(getChannelGain(channel));
+      if (buffer.duration > LONG_SAMPLE_SECONDS) {
+        for (const voice of activeSamples) if (voice.channel === String(channel)) fadeOutSample(voice);
+      }
+      const voice = { source, gain, channel: String(channel) }; // numero da MIDI, testo dal tocco
+      activeSamples.add(voice);
+      source.onended = () => activeSamples.delete(voice);
       source.start();
     } catch (err) {
       console.error("Campione non caricato:", cfg.sample, err);
@@ -795,6 +814,7 @@
   // ---------------------------------------------------------------------
 
   function stopAll() {
+    for (const voice of activeSamples) fadeOutSample(voice);
     for (const [ch, cfg] of Object.entries(MAPPING.channels)) {
       const state = channelState[ch];
       state.lastDivision = null;
