@@ -5,7 +5,7 @@
 //
 // Sostituisce il programma originale, che mandava il valore di A0 via WiFi.
 // Qui si manda solo cio' che serve: 1 alla pressione, 0 al rilascio. L'app
-// Android di Pluto (BluetoothSensore.kt) trova la scheda dal codice del
+// Android di Pluto (BluetoothSensori.kt) trova la scheda dal codice del
 // servizio qui sotto e si collega da sola: gli UUID devono restare uguali
 // nei due file.
 //

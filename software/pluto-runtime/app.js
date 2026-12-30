@@ -740,20 +740,20 @@
   }
 
   // ---------------------------------------------------------------------
-  // Pulsante a batteria via Bluetooth (firmware/pulsante-bluetooth/). La
-  // WebView non puo' usare il Bluetooth: ci pensa l'app Android
-  // (BluetoothSensore.kt), che chiama window.PlutoBluetooth qui sotto.
-  // Suona sullo stesso canale "switchSeriale" dell'interruttore Arduino.
+  // Sensori a batteria via Bluetooth (firmware/pulsante-bluetooth/ e
+  // firmware/distanza-bluetooth/). La WebView non puo' usare il Bluetooth:
+  // ci pensa l'app Android (BluetoothSensori.kt), che chiama
+  // window.PlutoBluetooth qui sotto. Suonano sugli stessi canali dei
+  // sensori via cavo: "switchSeriale" il pulsante, "radar" la distanza.
   // ---------------------------------------------------------------------
 
   const BLUETOOTH_LABELS = {
-    "spento": "Collega pulsante Bluetooth",
+    "spento": "Collega sensori Bluetooth",
     "permesso": "Bluetooth: serve il permesso — tocca per riprovare",
     "non-disponibile": "Bluetooth non disponibile",
     "bluetooth-spento": "Accendi il Bluetooth del tablet",
-    "cerca": "Cerco il pulsante… (tocca per smettere)",
-    "collegamento": "Collegamento al pulsante…",
-    "collegato": "Pulsante Bluetooth collegato",
+    "cerca": "Cerco i sensori… (tocca per smettere)",
+    "collegamento": "Collegamento al sensore…",
   };
 
   function initBluetooth() {
@@ -763,15 +763,20 @@
 
     let stato = "spento";
     window.PlutoBluetooth = {
-      stato(nuovo) {
+      stato(nuovo, collegati = []) {
         stato = nuovo;
-        button.textContent = BLUETOOTH_LABELS[nuovo] || nuovo;
+        button.textContent = nuovo === "collegato"
+          ? `Bluetooth: ${collegati.join(" + ")}`
+          : BLUETOOTH_LABELS[nuovo] || nuovo;
         button.classList.toggle("status-button--active", nuovo === "collegato");
         // Collegato: non toccabile, per non staccarlo per sbaglio in sessione.
         button.disabled = nuovo === "collegato" || nuovo === "non-disponibile";
       },
-      segnale(premuto) {
-        handleSerialSwitch(premuto ? "1" : "0");
+      pulsante(valore) {
+        handleSerialSwitch(valore ? "1" : "0");
+      },
+      distanza(cm) {
+        handleRadarDistance(cm); // 0 = nessuno davanti: il suono si ferma
       },
     };
 

@@ -46,7 +46,7 @@ class MainActivity : AppCompatActivity() {
     private var termuxLaunched = false
     private var serverLoaded = false
 
-    private lateinit var bluetooth: BluetoothSensore
+    private lateinit var bluetooth: BluetoothSensori
     private val chiediPermessiBluetooth =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
             bluetooth.avvia() // senza permesso segnala da solo lo stato "permesso"
@@ -64,10 +64,12 @@ class MainActivity : AppCompatActivity() {
 
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
-        bluetooth = BluetoothSensore(
+        bluetooth = BluetoothSensori(
             this,
-            onStato = { inviaAllaPagina("stato('$it')") },
-            onSegnale = { inviaAllaPagina("segnale($it)") },
+            onStato = { stato, collegati ->
+                inviaAllaPagina("stato('$stato', [${collegati.joinToString { "'$it'" }}])")
+            },
+            onValore = { tipo, valore -> inviaAllaPagina("${tipo.nome}($valore)") },
         )
         setupWebView()
         // Una volta attivato dal pulsante nella pagina, riparte da solo a ogni avvio.
@@ -340,8 +342,8 @@ class MainActivity : AppCompatActivity() {
         fun bluetoothAttiva() {
             runOnUiThread {
                 prefs.edit().putBoolean(KEY_BLUETOOTH, true).apply()
-                if (BluetoothSensore.haPermessi(this@MainActivity)) bluetooth.avvia()
-                else chiediPermessiBluetooth.launch(BluetoothSensore.PERMESSI)
+                if (BluetoothSensori.haPermessi(this@MainActivity)) bluetooth.avvia()
+                else chiediPermessiBluetooth.launch(BluetoothSensori.PERMESSI)
             }
         }
 
@@ -356,7 +358,7 @@ class MainActivity : AppCompatActivity() {
         /** La pagina lo chiede al caricamento: lo stato puo' essere cambiato prima. */
         @JavascriptInterface
         fun bluetoothAggiorna() {
-            runOnUiThread { inviaAllaPagina("stato('${bluetooth.stato}')") }
+            runOnUiThread { bluetooth.ripetiStato() }
         }
     }
 

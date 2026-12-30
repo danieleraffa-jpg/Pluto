@@ -7,7 +7,7 @@ Programma per l'Arduino Nano 33 IoT già montato nel pulsante a cupola. Manda a 
 ## Come funziona
 
 1. La scheda si annuncia come `Pluto-Pulsante`.
-2. L'app Android ([`BluetoothSensore.kt`](../../android-kiosk/app/src/main/java/com/pluto/kiosk/BluetoothSensore.kt)) la trova, si collega e si ricollega da sola se il collegamento cade.
+2. L'app Android ([`BluetoothSensori.kt`](../../android-kiosk/app/src/main/java/com/pluto/kiosk/BluetoothSensori.kt)) la trova, si collega e si ricollega da sola se il collegamento cade.
 3. Pluto suona il canale **"Switch Arduino"** (`switchSeriale`), lo stesso dell'interruttore via cavo: il suono si cambia dall'editor.
 
 Funziona solo dentro l'app Android, non in Chrome.
@@ -19,7 +19,7 @@ Servono il pacchetto schede "Arduino SAMD Boards" e la libreria "ArduinoBLE" **v
 ## Usarlo
 
 1. Accendere il pulsante **senza premerlo**: in quel momento misura il valore a riposo.
-2. In Pluto toccare **"Collega pulsante Bluetooth"** e dare il permesso (solo la prima volta). Su Android 11 o precedenti è il permesso di posizione, e la posizione del tablet deve essere accesa.
+2. In Pluto toccare **"Collega sensori Bluetooth"** e dare il permesso (solo la prima volta). Su Android 11 o precedenti è il permesso di posizione, e la posizione del tablet deve essere accesa.
 3. Le volte dopo si collega da solo.
 
 ## Da verificare
