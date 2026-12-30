@@ -12,3 +12,6 @@ android-kiosk/local.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Copia del firmware originale: può contenere la password del WiFi, resta solo in locale
+hardware/custom-nano33-board/dump/

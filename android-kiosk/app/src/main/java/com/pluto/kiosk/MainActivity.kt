@@ -19,6 +19,7 @@ import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -45,6 +46,12 @@ class MainActivity : AppCompatActivity() {
     private var termuxLaunched = false
     private var serverLoaded = false
 
+    private lateinit var bluetooth: BluetoothSensore
+    private val chiediPermessiBluetooth =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            bluetooth.avvia() // senza permesso segnala da solo lo stato "permesso"
+        }
+
     private var cornerTapCount = 0
     private var lastCornerTapTime = 0L
 
@@ -57,7 +64,14 @@ class MainActivity : AppCompatActivity() {
 
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
+        bluetooth = BluetoothSensore(
+            this,
+            onStato = { inviaAllaPagina("stato('$it')") },
+            onSegnale = { inviaAllaPagina("segnale($it)") },
+        )
         setupWebView()
+        // Una volta attivato dal pulsante nella pagina, riparte da solo a ogni avvio.
+        if (prefs.getBoolean(KEY_BLUETOOTH, false)) bluetooth.avvia()
 
         // Tocco nascosto nell'angolo in alto a sinistra (5 volte in rapida successione)
         // per riaprire le impostazioni server senza uscire dalla kiosk mode.
@@ -310,11 +324,39 @@ class MainActivity : AppCompatActivity() {
         finishAndRemoveTask()
     }
 
-    /** Chiamabile dalle pagine di Pluto come window.PlutoApp.chiudi(). */
+    /** Chiama window.PlutoBluetooth, definito in app.js (l'editor non ce l'ha: nessun effetto). */
+    private fun inviaAllaPagina(chiamata: String) {
+        webView.evaluateJavascript("window.PlutoBluetooth && window.PlutoBluetooth.$chiamata", null)
+    }
+
+    /** Chiamabile dalle pagine di Pluto come window.PlutoApp.chiudi() ecc. */
     private inner class PlutoJsBridge {
         @JavascriptInterface
         fun chiudi() {
             runOnUiThread { stopKioskAndFinish() }
+        }
+
+        @JavascriptInterface
+        fun bluetoothAttiva() {
+            runOnUiThread {
+                prefs.edit().putBoolean(KEY_BLUETOOTH, true).apply()
+                if (BluetoothSensore.haPermessi(this@MainActivity)) bluetooth.avvia()
+                else chiediPermessiBluetooth.launch(BluetoothSensore.PERMESSI)
+            }
+        }
+
+        @JavascriptInterface
+        fun bluetoothDisattiva() {
+            runOnUiThread {
+                prefs.edit().putBoolean(KEY_BLUETOOTH, false).apply()
+                bluetooth.ferma()
+            }
+        }
+
+        /** La pagina lo chiede al caricamento: lo stato puo' essere cambiato prima. */
+        @JavascriptInterface
+        fun bluetoothAggiorna() {
+            runOnUiThread { inviaAllaPagina("stato('${bluetooth.stato}')") }
         }
     }
 
@@ -348,6 +390,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val KEY_BLUETOOTH = "bluetooth_attivo"
         private const val KEY_OFFERED_PIN = "offered_pin_shortcut"
         private const val STARTING_PAGE_HTML =
             "<html><body style='background:#000;color:#fff;font-family:sans-serif;" +
@@ -357,6 +400,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         retryRunnable?.let { retryHandler.removeCallbacks(it) }
+        bluetooth.ferma()
         super.onDestroy()
     }
 }
